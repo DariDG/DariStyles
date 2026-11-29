@@ -176,5 +176,12 @@
 	"gui.daristyles.preset.desc": "%s Änderungen",
 	"gui.daristyles.preset.name": "Name des Presets",
 	"gui.daristyles.preset.help": "Ein Preset merkt sich alle gewählten Styles, den Mixer und deine Farben. Linksklick = anwenden, Rechtsklick = löschen.",
-	"gui.daristyles.mixer.custom": "Eigener Style"
+	"gui.daristyles.mixer.custom": "Eigener Style",
+	"gui.daristyles.category.extras": "Extras",
+	"gui.daristyles.extra.low_fire": "Feuer niedriger",
+	"gui.daristyles.extra.totem_pop": "Totem-Animation",
+	"gui.daristyles.extra.totem_hand": "Totem in der Hand",
+	"gui.daristyles.extra.shield_low": "Schild niedriger",
+	"gui.daristyles.extra.hurt_cam": "Hurtcam (Kamera wackelt bei Schaden)",
+	"gui.daristyles.extra.help": "PvP-Tweaks: Feuer vor dem Bildschirm tiefer, Totem-Animation kleiner (0 % = aus), Totem in der Hand kleiner, Schild tiefer, Hurtcam aus. Wirkt sofort."
 }

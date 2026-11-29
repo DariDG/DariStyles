@@ -43,6 +43,19 @@ public final class DariConfig {
 	/** Ob der Kristall auf und ab hüpft (Vanilla: ja). */
 	public boolean crystalBounce = true;
 
+	// ---------- Extras (PvP-Tweaks) ----------
+
+	/** Feuer vor dem Bildschirm nach unten schieben, in Prozent (0 = Vanilla). */
+	public int lowFire = 0;
+	/** Größe der Totem-Animation beim Auslösen, in Prozent (0 = aus). */
+	public int totemPopScale = 100;
+	/** Größe von Totems in der eigenen Hand, in Prozent. */
+	public int totemHandScale = 100;
+	/** Schild in der eigenen Hand nach unten schieben, in Prozent. */
+	public int shieldLower = 0;
+	/** Kamera wackelt bei Schaden (Vanilla: an). */
+	public boolean hurtCam = true;
+
 	/** Beim Start auf GitHub nach Updates suchen (nur lesen; Installation nur per Knopf). */
 	public boolean updateCheck = true;
 
@@ -148,5 +161,9 @@ public final class DariConfig {
 		totemStyle = swordStyle = anchorStyle = null; // null-Felder schreibt Gson nicht mehr
 		crystalScale = Math.clamp(crystalScale, 50, 150);
 		crystalSpin = Math.clamp(crystalSpin, 0, 300);
+		lowFire = Math.clamp(lowFire, 0, 100);
+		totemPopScale = Math.clamp(totemPopScale, 0, 100);
+		totemHandScale = Math.clamp(totemHandScale, 20, 100);
+		shieldLower = Math.clamp(shieldLower, 0, 100);
 	}
 }

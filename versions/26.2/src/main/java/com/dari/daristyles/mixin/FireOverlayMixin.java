@@ -1,0 +1,27 @@
+package com.dari.daristyles.mixin;
+
+import com.dari.daristyles.config.DariConfig;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.ScreenEffectRenderer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Extras → "Feuer niedriger": schiebt das Feuer vor dem Bildschirm nach unten (26.2-Variante). */
+@Mixin(ScreenEffectRenderer.class)
+public abstract class FireOverlayMixin {
+
+	@Inject(method = "submitFire", at = @At("HEAD"))
+	private static void daristyles$lowerFire(PoseStack poseStack, SubmitNodeCollector collector, TextureAtlasSprite sprite, CallbackInfo ci) {
+		poseStack.pushPose();
+		poseStack.translate(0.0F, -DariConfig.get().lowFire / 100.0F * 0.5F, 0.0F);
+	}
+
+	@Inject(method = "submitFire", at = @At("RETURN"))
+	private static void daristyles$restore(PoseStack poseStack, SubmitNodeCollector collector, TextureAtlasSprite sprite, CallbackInfo ci) {
+		poseStack.popPose();
+	}
+}

@@ -5,7 +5,7 @@
 set -e
 C=src/main/java/com/dari/daristyles
 O=versions/26.2/src/main/java/com/dari/daristyles
-for f in gui/DariUi.java gui/StylesScreen.java gui/ItemPreview.java gui/CrystalPreview.java gui/MixerPanel.java \
+for f in gui/DariUi.java gui/StylesScreen.java gui/ItemPreview.java gui/CrystalPreview.java gui/MixerPanel.java gui/CubePreview.java \
 		gui/widget/DariSlider.java gui/widget/DariToggle.java; do
 	mkdir -p "$(dirname "$O/$f")"
 	sed -e 's/\bGuiGraphics\b/GuiGraphicsExtractor/g' \

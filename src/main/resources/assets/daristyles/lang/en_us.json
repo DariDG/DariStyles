@@ -176,5 +176,12 @@
 	"gui.daristyles.preset.desc": "%s changes",
 	"gui.daristyles.preset.name": "Preset name",
 	"gui.daristyles.preset.help": "A preset remembers all chosen styles, the mixer and your colors. Left click = apply, right click = delete.",
-	"gui.daristyles.mixer.custom": "Custom style"
+	"gui.daristyles.mixer.custom": "Custom style",
+	"gui.daristyles.category.extras": "Extras",
+	"gui.daristyles.extra.low_fire": "Lower fire",
+	"gui.daristyles.extra.totem_pop": "Totem animation",
+	"gui.daristyles.extra.totem_hand": "Totem in hand",
+	"gui.daristyles.extra.shield_low": "Lower shield",
+	"gui.daristyles.extra.hurt_cam": "Hurt cam (camera shake on damage)",
+	"gui.daristyles.extra.help": "PvP tweaks: lower screen fire, smaller totem animation (0 % = off), smaller totem in hand, lower shield, no hurt cam. Applies instantly."
 }

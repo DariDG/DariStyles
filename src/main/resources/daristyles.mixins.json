@@ -7,11 +7,15 @@
 		"EndCrystalModelMixin",
 		"EndCrystalRendererMixin",
 		"EquipmentLayerMixin",
+		"FireOverlayMixin",
 		"GuiTextureMixin",
+		"HandItemMixin",
+		"HurtCamMixin",
 		"ItemModelResolverMixin",
 		"ItemStackRenderStateAccessor",
 		"ShieldRendererMixin",
-		"SkyRendererMixin"
+		"SkyRendererMixin",
+		"TotemPopMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

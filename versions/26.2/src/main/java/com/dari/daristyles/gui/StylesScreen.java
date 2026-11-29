@@ -49,7 +49,7 @@ import java.util.Locale;
 public class StylesScreen extends Screen {
 
 	/** Wie die Vorschau einer Kategorie aussieht. */
-	private enum Kind { CRYSTAL, ITEM, TOOL, ARMOR, GUI, RP, SKY, MIXER, PRESETS }
+	private enum Kind { CRYSTAL, ITEM, TOOL, ARMOR, GUI, RP, SKY, MIXER, PRESETS, EXTRAS }
 
 	/** Alle Kategorien – Reihenfolge = Reihenfolge der Tabs. */
 	private enum Category {
@@ -84,7 +84,8 @@ public class StylesScreen extends Screen {
 		PARTICLES("particles", Kind.RP, "textures/particle/flame.png", null),
 		SKY("sky", Kind.SKY, "textures/block/daylight_detector_top.png", null),
 		MIXER("mixer", Kind.MIXER, "textures/item/brush.png", null),
-		PRESETS("presets", Kind.PRESETS, "textures/item/writable_book.png", null);
+		PRESETS("presets", Kind.PRESETS, "textures/item/writable_book.png", null),
+		EXTRAS("extras", Kind.EXTRAS, "textures/item/blaze_powder.png", null);
 
 		final String key;
 		final Kind kind;
@@ -138,6 +139,7 @@ public class StylesScreen extends Screen {
 	private final ItemPreview itemPreview = new ItemPreview();
 	private final long openedAt = Util.getMillis();
 	private final List<AbstractWidget> crystalWidgets = new ArrayList<>();
+	private final List<AbstractWidget> extraWidgets = new ArrayList<>();
 	private MixerPanel mixer;
 	private net.minecraft.client.gui.components.EditBox presetName;
 
@@ -171,7 +173,7 @@ public class StylesScreen extends Screen {
 		Component vName = Component.translatable("gui.daristyles.vanilla");
 		Component vDesc = Component.translatable("gui.daristyles.vanilla.desc");
 		switch (cat.kind) {
-			case MIXER -> {
+			case MIXER, EXTRAS -> {
 			}
 			case PRESETS -> {
 				Tex save = new Tex(Identifier.withDefaultNamespace("textures/item/writable_book.png"), 0, 0, 16, 16, 16, 16);
@@ -227,6 +229,7 @@ public class StylesScreen extends Screen {
 		DariConfig cfg = DariConfig.get();
 		return switch (cat.kind) {
 			case PRESETS -> lastAppliedPreset == null ? "" : lastAppliedPreset;
+			case EXTRAS -> "";
 			case CRYSTAL -> cfg.crystalStyle;
 			case SKY -> cfg.skyStyle;
 			default -> cfg.style(cat.key);
@@ -236,8 +239,8 @@ public class StylesScreen extends Screen {
 	private static void select(Category cat, String id) {
 		DariConfig cfg = DariConfig.get();
 		switch (cat.kind) {
-			case PRESETS -> {
-				return; // Presets laufen über clickPreset()
+			case PRESETS, EXTRAS -> {
+				return; // Presets laufen über clickPreset(), Extras über eigene Regler
 			}
 			case CRYSTAL -> cfg.crystalStyle = id;
 			case SKY -> cfg.skyStyle = id;
@@ -274,6 +277,10 @@ public class StylesScreen extends Screen {
 		if (presetName != null) {
 			presetName.visible = cat.kind == Kind.PRESETS;
 			presetName.active = cat.kind == Kind.PRESETS;
+		}
+		for (AbstractWidget w : extraWidgets) {
+			w.visible = cat.kind == Kind.EXTRAS;
+			w.active = cat.kind == Kind.EXTRAS;
 		}
 		clampScroll();
 	}
@@ -319,6 +326,20 @@ public class StylesScreen extends Screen {
 				0, 300, () -> cfg.crystalSpin, v -> cfg.crystalSpin = v, () -> accent)));
 		crystalWidgets.add(addRenderableWidget(new DariToggle(wx, toggleY, ww, Component.translatable("gui.daristyles.option.bounce"),
 				cfg.crystalBounce, v -> cfg.crystalBounce = v, () -> accent)));
+
+		// Extras (PvP-Tweaks): Regler im Kachel-Bereich
+		extraWidgets.clear();
+		int ex = gridX + 4, ew = Math.min(gridW - 12, 240), ey = gridY + 6;
+		extraWidgets.add(addRenderableWidget(new DariSlider(ex, ey, ew, Component.translatable("gui.daristyles.extra.low_fire"),
+				0, 100, () -> cfg.lowFire, v -> cfg.lowFire = v, () -> accent)));
+		extraWidgets.add(addRenderableWidget(new DariSlider(ex, ey + 26, ew, Component.translatable("gui.daristyles.extra.totem_pop"),
+				0, 100, () -> cfg.totemPopScale, v -> cfg.totemPopScale = v, () -> accent)));
+		extraWidgets.add(addRenderableWidget(new DariSlider(ex, ey + 52, ew, Component.translatable("gui.daristyles.extra.totem_hand"),
+				20, 100, () -> cfg.totemHandScale, v -> cfg.totemHandScale = v, () -> accent)));
+		extraWidgets.add(addRenderableWidget(new DariSlider(ex, ey + 78, ew, Component.translatable("gui.daristyles.extra.shield_low"),
+				0, 100, () -> cfg.shieldLower, v -> cfg.shieldLower = v, () -> accent)));
+		extraWidgets.add(addRenderableWidget(new DariToggle(ex, ey + 106, ew, Component.translatable("gui.daristyles.extra.hurt_cam"),
+				cfg.hurtCam, v -> cfg.hurtCam = v, () -> accent)));
 
 		presetName = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font, prevX + 6, bottom - 40, PREVIEW_W - 12, 16,
 				Component.translatable("gui.daristyles.preset.name")));
@@ -620,6 +641,12 @@ public class StylesScreen extends Screen {
 					drawFit(g, shown.preview(), prevX + 10, prevY + 10, PREVIEW_W - 20, boxH - 20);
 				}
 			}
+			case EXTRAS -> {
+				List<FormattedCharSequence> hl = font.split(Component.translatable("gui.daristyles.extra.help"), PREVIEW_W - 12);
+				for (int i = 0; i < hl.size(); i++) {
+					g.text(font, hl.get(i), prevX + 6, prevY + 8 + i * 10, DariUi.TEXT_MUTED, false);
+				}
+			}
 			case PRESETS -> {
 				List<FormattedCharSequence> hl = font.split(Component.translatable("gui.daristyles.preset.help"), PREVIEW_W - 12);
 				for (int i = 0; i < hl.size(); i++) {
@@ -627,7 +654,7 @@ public class StylesScreen extends Screen {
 				}
 			}
 			case RP -> {
-				if (shown != null) {
+				if (shown != null && !renderBlock3d(g, shown, boxH, age)) {
 					drawFit(g, shown.preview(), prevX + 10, prevY + 10, PREVIEW_W - 20, boxH - 30);
 				}
 				Component hint = Component.translatable("gui.daristyles.reload_hint");
@@ -651,6 +678,40 @@ public class StylesScreen extends Screen {
 				g.text(font, lines.get(0), prevX + 6, textY, DariUi.TEXT_MUTED, false);
 			}
 		}
+	}
+
+	/** Textur aus einem Resourcepack-Style, oder die Vanilla-Textur, falls der Style sie nicht enthält. */
+	private static Identifier rpTexture(String category, String styleId, String path) {
+		if (!styleId.equals("vanilla")) {
+			Identifier id = DariStylesClient.id("rp/" + category + "/" + styleId + "/" + path);
+			if (CubePreview.exists(id)) {
+				return id;
+			}
+		}
+		return Identifier.withDefaultNamespace(path);
+	}
+
+	/** 3D-Vorschau für Block-Kategorien (drehender Würfel bzw. Feuer). false = keine 3D-Vorschau für diese Kategorie. */
+	private boolean renderBlock3d(GuiGraphicsExtractor g, StyleEntry shown, int boxH, float age) {
+		String id = shown.id(), key = category.key;
+		int cx = prevX + PREVIEW_W / 2, cy = prevY + (boxH - 12) / 2 + 4;
+		float edge = Math.min(PREVIEW_W, boxH) * 0.42F;
+		float yaw = age * 2.0F + 30.0F;
+		switch (category) {
+			case STONE -> CubePreview.cube(g, CubePreview.Faces.all(rpTexture(key, id, "textures/block/stone.png")), cx, cy, edge, yaw, 28);
+			case TNT -> CubePreview.cube(g, new CubePreview.Faces(rpTexture(key, id, "textures/block/tnt_top.png"),
+					rpTexture(key, id, "textures/block/tnt_bottom.png"), rpTexture(key, id, "textures/block/tnt_side.png"), null, -1, -1),
+					cx, cy, edge, yaw, 28);
+			case GRASS -> CubePreview.cube(g, new CubePreview.Faces(rpTexture(key, id, "textures/block/grass_block_top.png"),
+					Identifier.withDefaultNamespace("textures/block/dirt.png"), rpTexture(key, id, "textures/block/grass_block_side.png"),
+					rpTexture(key, id, "textures/block/grass_block_side_overlay.png"), 0xFF7CBD6B, 0xFF7CBD6B), cx, cy, edge, yaw, 28);
+			case FIRE -> CubePreview.cross(g, rpTexture(key, id, "textures/block/fire_0.png"), cx, cy + (int) (edge * 0.1F),
+					edge * 1.3F, yaw, 15, (int) age);
+			default -> {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/** Teile eines Satzes (Werkzeug-Materialien bzw. Rüstungsteile), die der Style enthält – Vanilla: alle. */

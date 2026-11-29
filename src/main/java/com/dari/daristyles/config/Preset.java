@@ -19,6 +19,8 @@ public class Preset {
 	public Map<String, String> hotbarMix = new HashMap<>();
 	public Map<String, String> crystalMix = new HashMap<>();
 	public Map<String, Integer> tints = new HashMap<>();
+	public int lowFire = 0, totemPopScale = 100, totemHandScale = 100, shieldLower = 0;
+	public boolean hurtCam = true;
 
 	/** Momentaufnahme der aktuellen Einstellungen. */
 	public static Preset capture(DariConfig c) {
@@ -33,6 +35,11 @@ public class Preset {
 		p.hotbarMix = new HashMap<>(c.hotbarMix);
 		p.crystalMix = new HashMap<>(c.crystalMix);
 		p.tints = new HashMap<>(c.tints);
+		p.lowFire = c.lowFire;
+		p.totemPopScale = c.totemPopScale;
+		p.totemHandScale = c.totemHandScale;
+		p.shieldLower = c.shieldLower;
+		p.hurtCam = c.hurtCam;
 		return p;
 	}
 
@@ -48,6 +55,11 @@ public class Preset {
 		c.hotbarMix = new HashMap<>(hotbarMix == null ? Map.of() : hotbarMix);
 		c.crystalMix = new HashMap<>(crystalMix == null ? Map.of() : crystalMix);
 		c.tints = new HashMap<>(tints == null ? Map.of() : tints);
+		c.lowFire = lowFire;
+		c.totemPopScale = totemPopScale;
+		c.totemHandScale = Math.max(20, totemHandScale);
+		c.shieldLower = shieldLower;
+		c.hurtCam = hurtCam;
 	}
 
 	/** Wie viele Dinge dieses Preset ändert (für die Anzeige). */
