@@ -11,6 +11,9 @@ import net.minecraft.network.chat.Component;
  */
 public final class VersionHooks {
 
+	/** Resourcepack-Format dieser Minecraft-Version (für das erzeugte DariStyles-Pack). */
+	public static final int RESOURCE_PACK_FORMAT = 75;
+
 	private VersionHooks() {
 	}
 

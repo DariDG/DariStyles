@@ -44,6 +44,9 @@ public record PackStyle(String category, String id, String color, int number, in
 				return Component.translatable("gui.daristyles.desc.contains", list);
 			}
 		}
+		if (GeneratedPack.handles(category)) {
+			return Component.translatable("gui.daristyles.desc.files", extra);
+		}
 		return frames > 1 ? Component.translatable("gui.daristyles.desc.animated") : Component.empty();
 	}
 

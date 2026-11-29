@@ -49,7 +49,7 @@ import java.util.Locale;
 public class StylesScreen extends Screen {
 
 	/** Wie die Vorschau einer Kategorie aussieht. */
-	private enum Kind { CRYSTAL, ITEM, TOOL, ARMOR, GUI, SKY, MIXER }
+	private enum Kind { CRYSTAL, ITEM, TOOL, ARMOR, GUI, RP, SKY, MIXER, PRESETS }
 
 	/** Alle Kategorien – Reihenfolge = Reihenfolge der Tabs. */
 	private enum Category {
@@ -58,20 +58,33 @@ public class StylesScreen extends Screen {
 		PEARL("pearl", Kind.ITEM, "textures/item/ender_pearl.png", "ender_pearl"),
 		WIND_CHARGE("wind_charge", Kind.ITEM, "textures/item/wind_charge.png", "wind_charge"),
 		GAP("gap", Kind.ITEM, "textures/item/golden_apple.png", "golden_apple"),
+		EGAP("egap", Kind.ITEM, "textures/item/golden_apple.png", "enchanted_golden_apple"),
+		XP_BOTTLE("xp_bottle", Kind.ITEM, "textures/item/experience_bottle.png", "experience_bottle"),
 		SWORD("sword", Kind.TOOL, "textures/item/diamond_sword.png", null),
 		AXE("axe", Kind.TOOL, "textures/item/diamond_axe.png", null),
 		PICKAXE("pickaxe", Kind.TOOL, "textures/item/diamond_pickaxe.png", null),
 		MACE("mace", Kind.ITEM, "textures/item/mace.png", "mace"),
+		TRIDENT("trident", Kind.RP, "textures/item/trident.png", null),
 		ARMOR("armor", Kind.ARMOR, "textures/item/diamond_chestplate.png", null),
 		SHIELD("shield", Kind.ITEM, "textures/entity/shield_base_nopattern.png", "shield"),
 		ELYTRA("elytra", Kind.ITEM, "textures/item/elytra.png", "elytra"),
 		ANCHOR("anchor", Kind.ITEM, "textures/block/respawn_anchor_side4.png", "respawn_anchor"),
 		OBSIDIAN("obsidian", Kind.ITEM, "textures/block/obsidian.png", "obsidian"),
 		COBWEB("cobweb", Kind.ITEM, "textures/block/cobweb.png", "cobweb"),
+		TNT("tnt", Kind.RP, "textures/block/tnt_side.png", null),
+		STONE("stone", Kind.RP, "textures/block/stone.png", null),
+		GRASS("grass", Kind.RP, "textures/block/grass_block_side.png", null),
+		FIRE("fire", Kind.RP, "textures/block/fire_0.png", null),
 		INVENTORY("inventory", Kind.GUI, "textures/item/bundle.png", null),
 		HOTBAR("hotbar", Kind.GUI, "textures/gui/sprites/hud/hotbar_selection.png", null),
+		HEARTS("hearts", Kind.RP, "textures/gui/sprites/hud/heart/full.png", null),
+		HUNGER("hunger", Kind.RP, "textures/gui/sprites/hud/food_full.png", null),
+		XP_BAR("xp_bar", Kind.RP, "textures/gui/sprites/hud/experience_bar_progress.png", null),
+		EFFECTS("effects", Kind.RP, "textures/mob_effect/speed.png", null),
+		PARTICLES("particles", Kind.RP, "textures/particle/flame.png", null),
 		SKY("sky", Kind.SKY, "textures/block/daylight_detector_top.png", null),
-		MIXER("mixer", Kind.MIXER, "textures/item/brush.png", null);
+		MIXER("mixer", Kind.MIXER, "textures/item/brush.png", null),
+		PRESETS("presets", Kind.PRESETS, "textures/item/writable_book.png", null);
 
 		final String key;
 		final Kind kind;
@@ -86,6 +99,11 @@ public class StylesScreen extends Screen {
 			Identifier id = Identifier.withDefaultNamespace(iconPath);
 			this.icon = switch (key) {
 				case "hotbar" -> Tex.full(id, 24, 23);
+				case "fire" -> new Tex(id, 0, 0, 16, 16, 16, 512); // animiert: erstes Bild
+				case "effects" -> Tex.full(id, 18, 18);
+				case "particles" -> Tex.full(id, 8, 8);
+				case "hearts", "hunger" -> Tex.full(id, 9, 9);
+				case "xp_bar" -> new Tex(id, 0, 0, 40, 5, 182, 5);
 				case "shield" -> new Tex(id, 1, 1, 12, 22, 64, 64); // Vorderseite der Schild-Platte
 				default -> new Tex(id, 0, 0, 16, 16, 16, 16);
 			};
@@ -96,6 +114,7 @@ public class StylesScreen extends Screen {
 		}
 	}
 
+	private static final String SAVE_PRESET = "§save";
 	private static final String[] TOOL_MATERIALS = {"wooden", "stone", "copper", "iron", "golden", "diamond", "netherite"};
 	private static final String[] ARMOR_PIECES = {"helmet", "chestplate", "leggings", "boots"};
 	private static final Identifier VANILLA_CRYSTAL = Identifier.withDefaultNamespace("textures/entity/end_crystal/end_crystal.png");
@@ -117,13 +136,15 @@ public class StylesScreen extends Screen {
 	private final long openedAt = Util.getMillis();
 	private final List<AbstractWidget> crystalWidgets = new ArrayList<>();
 	private MixerPanel mixer;
+	private net.minecraft.client.gui.components.EditBox presetName;
 
 	private Category category = lastCategory;
 	private List<StyleEntry> entries = List.of();
 
 	// Layout (in init() berechnet, damit es bei jeder Fenstergröße passt)
 	private int px, py, pw, ph;
-	private int tabsY;
+	private int tabsY, tabsPerRow = 1, tabRows = 1;
+	private @Nullable Category hoveredTab;
 	private int gridX, gridY, gridW, gridH, columns;
 	private int prevX, prevY, prevH;
 	private int infoY;
@@ -148,6 +169,16 @@ public class StylesScreen extends Screen {
 		Component vDesc = Component.translatable("gui.daristyles.vanilla.desc");
 		switch (cat.kind) {
 			case MIXER -> {
+			}
+			case PRESETS -> {
+				Tex save = new Tex(Identifier.withDefaultNamespace("textures/item/writable_book.png"), 0, 0, 16, 16, 16, 16);
+				list.add(new StyleEntry(SAVE_PRESET, Component.translatable("gui.daristyles.preset.save"),
+						Component.translatable("gui.daristyles.preset.save.desc"), 0xFF4ADE80, save, save));
+				Tex book = new Tex(Identifier.withDefaultNamespace("textures/item/enchanted_book.png"), 0, 0, 16, 16, 16, 16);
+				for (var e : DariConfig.get().presets.entrySet()) {
+					list.add(new StyleEntry(e.getKey(), Component.literal(e.getKey()),
+							Component.translatable("gui.daristyles.preset.desc", e.getValue().size()), DariUi.BRAND, book, book));
+				}
 			}
 			case CRYSTAL -> {
 				for (CrystalStyle s : CrystalStyles.ALL) {
@@ -192,6 +223,7 @@ public class StylesScreen extends Screen {
 	private static String selectedId(Category cat) {
 		DariConfig cfg = DariConfig.get();
 		return switch (cat.kind) {
+			case PRESETS -> lastAppliedPreset == null ? "" : lastAppliedPreset;
 			case CRYSTAL -> cfg.crystalStyle;
 			case SKY -> cfg.skyStyle;
 			default -> cfg.style(cat.key);
@@ -201,9 +233,15 @@ public class StylesScreen extends Screen {
 	private static void select(Category cat, String id) {
 		DariConfig cfg = DariConfig.get();
 		switch (cat.kind) {
+			case PRESETS -> {
+				return; // Presets laufen über clickPreset()
+			}
 			case CRYSTAL -> cfg.crystalStyle = id;
 			case SKY -> cfg.skyStyle = id;
 			default -> cfg.setStyle(cat.key, id);
+		}
+		if (cat.kind == Kind.RP) {
+			com.dari.daristyles.style.GeneratedPack.markDirty(); // wird beim Schließen des Menüs geladen
 		}
 		if (cat == Category.ANCHOR || cat == Category.COBWEB || cat == Category.OBSIDIAN) {
 			VersionHooks.reloadChunks(); // Blöcke stecken in Chunk-Meshes → neu bauen lassen
@@ -230,6 +268,10 @@ public class StylesScreen extends Screen {
 			w.visible = crystals;
 			w.active = crystals;
 		}
+		if (presetName != null) {
+			presetName.visible = cat.kind == Kind.PRESETS;
+			presetName.active = cat.kind == Kind.PRESETS;
+		}
 		clampScroll();
 	}
 
@@ -243,7 +285,9 @@ public class StylesScreen extends Screen {
 		py = (height - ph) / 2;
 
 		tabsY = py + HEADER + 6;
-		int contentY = tabsY + TAB + 4 + TITLE_H;
+		tabsPerRow = Math.max(1, (pw - 2 * PAD + TAB_GAP) / (TAB + TAB_GAP));
+		tabRows = (Category.values().length + tabsPerRow - 1) / tabsPerRow;
+		int contentY = tabsY + tabRows * (TAB + TAB_GAP) - TAB_GAP + 4 + TITLE_H;
 		int contentH = py + ph - PAD - contentY;
 
 		prevX = px + pw - PAD - PREVIEW_W;
@@ -273,6 +317,11 @@ public class StylesScreen extends Screen {
 		crystalWidgets.add(addRenderableWidget(new DariToggle(wx, toggleY, ww, Component.translatable("gui.daristyles.option.bounce"),
 				cfg.crystalBounce, v -> cfg.crystalBounce = v, () -> accent)));
 
+		presetName = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font, prevX + 6, bottom - 40, PREVIEW_W - 12, 16,
+				Component.translatable("gui.daristyles.preset.name")));
+		presetName.setMaxLength(32);
+		presetName.setHint(Component.translatable("gui.daristyles.preset.name"));
+
 		mixer = new MixerPanel(() -> accent);
 		mixer.layout(gridX, gridY - TITLE_H, gridW, gridH + TITLE_H, prevX, prevY - TITLE_H, PREVIEW_W, bottom - (prevY - TITLE_H));
 
@@ -284,12 +333,20 @@ public class StylesScreen extends Screen {
 	}
 
 	private int tabX(int index) {
-		return px + PAD + index * (TAB + TAB_GAP);
+		return px + PAD + (index % tabsPerRow) * (TAB + TAB_GAP);
+	}
+
+	private int tabY(int index) {
+		return tabsY + (index / tabsPerRow) * (TAB + TAB_GAP);
+	}
+
+	private int tabsHeight() {
+		return tabRows * (TAB + TAB_GAP) - TAB_GAP;
 	}
 
 	private @Nullable Category tabAt(double mx, double my) {
 		for (Category cat : Category.values()) {
-			if (DariUi.inside(mx, my, tabX(cat.ordinal()), tabsY, TAB, TAB)) {
+			if (DariUi.inside(mx, my, tabX(cat.ordinal()), tabY(cat.ordinal()), TAB, TAB)) {
 				return cat;
 			}
 		}
@@ -406,28 +463,25 @@ public class StylesScreen extends Screen {
 	}
 
 	private void renderTabs(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-		Category hovered = tabAt(mouseX, mouseY);
+		hoveredTab = tabAt(mouseX, mouseY);
 		for (Category cat : Category.values()) {
-			int x = tabX(cat.ordinal());
+			int x = tabX(cat.ordinal()), y = tabY(cat.ordinal());
 			boolean selected = cat == category;
-			boolean hover = cat == hovered;
+			boolean hover = cat == hoveredTab;
 			int bg = selected ? DariUi.PANEL_HOVER : hover ? DariUi.PANEL_LIGHT : DariUi.withAlpha(DariUi.PANEL_LIGHT, 0x90);
-			DariUi.roundRect(g, x, tabsY, TAB, TAB, bg, selected ? accent : 0);
+			DariUi.roundRect(g, x, y, TAB, TAB, bg, selected ? accent : 0);
 			if (selected) {
-				g.fill(x + 4, tabsY + TAB - 2, x + TAB - 4, tabsY + TAB - 1, accent);
+				g.fill(x + 4, y + TAB - 2, x + TAB - 4, y + TAB - 1, accent);
 			}
-			drawFit(g, cat.icon, x + 2, tabsY + 2, 16, 16);
-		}
-		// Beim Drüberfahren: Name der Kategorie rechts neben den Tabs
-		if (hovered != null) {
-			int lx = tabX(Category.values().length) + 4;
-			if (lx + font.width(hovered.title()) < px + pw - PAD) {
-				g.text(font, hovered.title(), lx, tabsY + 6, DariUi.TEXT_MUTED, false);
-			}
+			drawFit(g, cat.icon, x + 2, y + 2, 16, 16);
 		}
 	}
 
 	private void renderTitle(GuiGraphicsExtractor g) {
+		if (hoveredTab != null && hoveredTab != category) {
+			g.text(font, hoveredTab.title(), gridX + 2, gridY - TITLE_H + 2, DariUi.TEXT_MUTED, false);
+			return;
+		}
 		Component title = Component.empty().append(category.title())
 				.append(Component.literal("  ·  ").withStyle(ChatFormatting.DARK_GRAY))
 				.append(Component.translatable("gui.daristyles.count", entries.size()));
@@ -512,6 +566,22 @@ public class StylesScreen extends Screen {
 						ItemPreview.item(category.item), age, overrideId != null ? category.key : null, overrideId);
 				if (!drawn && shown != null) {
 					drawFit(g, shown.preview(), prevX + 10, prevY + 10, PREVIEW_W - 20, boxH - 20);
+				}
+			}
+			case PRESETS -> {
+				List<FormattedCharSequence> hl = font.split(Component.translatable("gui.daristyles.preset.help"), PREVIEW_W - 12);
+				for (int i = 0; i < hl.size(); i++) {
+					g.text(font, hl.get(i), prevX + 6, prevY + 8 + i * 10, DariUi.TEXT_MUTED, false);
+				}
+			}
+			case RP -> {
+				if (shown != null) {
+					drawFit(g, shown.preview(), prevX + 10, prevY + 10, PREVIEW_W - 20, boxH - 30);
+				}
+				Component hint = Component.translatable("gui.daristyles.reload_hint");
+				List<FormattedCharSequence> hl = font.split(hint, PREVIEW_W - 10);
+				for (int i = 0; i < hl.size(); i++) {
+					g.text(font, hl.get(i), prevX + 5, prevY + boxH - 11 - (hl.size() - 1 - i) * 9, DariUi.withAlpha(DariUi.TEXT_MUTED, 0xA0), false);
 				}
 			}
 			default -> {
@@ -644,6 +714,11 @@ public class StylesScreen extends Screen {
 		}
 
 		int tile = tileAt(mx, my);
+		if (tile >= 0 && category.kind == Kind.PRESETS) {
+			clickPreset(entries.get(tile).id(), event.button() == 1);
+			AbstractWidget.playButtonClickSound(minecraft.getSoundManager());
+			return true;
+		}
 		if (tile >= 0) {
 			String id = entries.get(tile).id();
 			if (!id.equals(selectedId(category))) {
@@ -684,7 +759,7 @@ public class StylesScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-		if (DariUi.inside(mx, my, px, tabsY, pw, TAB)) {
+		if (DariUi.inside(mx, my, px, tabsY, pw, tabsHeight())) {
 			// Mausrad über den Tabs → Kategorie wechseln
 			int next = Math.floorMod(category.ordinal() + (scrollY < 0 ? 1 : -1), Category.values().length);
 			switchCategory(Category.values()[next]);
@@ -710,12 +785,50 @@ public class StylesScreen extends Screen {
 		return super.keyPressed(event);
 	}
 
+	/**
+	 * Linksklick: Preset anwenden (bzw. aktuelles Setup speichern). Rechtsklick: Preset löschen.
+	 */
+	private void clickPreset(String id, boolean rightClick) {
+		DariConfig cfg = DariConfig.get();
+		if (id.equals(SAVE_PRESET)) {
+			String name = presetName.getValue().trim();
+			if (name.isEmpty()) {
+				int n = cfg.presets.size() + 1;
+				while (cfg.presets.containsKey("Preset " + n)) {
+					n++;
+				}
+				name = "Preset " + n;
+			}
+			cfg.presets.put(name, com.dari.daristyles.config.Preset.capture(cfg));
+			presetName.setValue("");
+		} else if (rightClick) {
+			cfg.presets.remove(id);
+		} else {
+			var preset = cfg.presets.get(id);
+			if (preset == null) {
+				return;
+			}
+			preset.applyTo(cfg);
+			com.dari.daristyles.style.CrystalMix.markDirty();
+			com.dari.daristyles.style.GeneratedPack.markDirty();
+			VersionHooks.reloadChunks();
+			lastAppliedPreset = id;
+		}
+		DariConfig.save();
+		entries = buildEntries(category);
+		clampScroll();
+	}
+
+	/** Zuletzt angewendetes Preset (nur zur Anzeige). */
+	private static @Nullable String lastAppliedPreset;
+
 	// ------------------------------------------------------------------ Sonstiges
 
 	/** Beim Schließen speichern (Regler ändern nur den Wert im Speicher, nicht bei jedem Pixel die Datei). */
 	@Override
 	public void removed() {
 		DariConfig.save();
+		com.dari.daristyles.style.GeneratedPack.applyIfDirty();
 		super.removed();
 	}
 

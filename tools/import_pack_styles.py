@@ -31,9 +31,12 @@ MATS = ['wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite']
 ALIAS = {'wood': 'wooden', 'gold': 'golden'}
 ANCHOR_TEX = ['side0', 'side1', 'side2', 'side3', 'side4', 'top', 'top_off', 'bottom']
 HOTBAR_PARTS = ['hotbar', 'hotbar_selection', 'hotbar_offhand_left', 'hotbar_offhand_right']
-SINGLE = {'totem': 'totem_of_undying', 'pearl': 'ender_pearl', 'wind_charge': 'wind_charge', 'gap': 'golden_apple', 'mace': 'mace'}
+SINGLE = {'totem': 'totem_of_undying', 'pearl': 'ender_pearl', 'wind_charge': 'wind_charge', 'gap': 'golden_apple', 'mace': 'mace',
+          'egap': 'enchanted_golden_apple', 'xp_bottle': 'experience_bottle', 'breeze_rod': 'breeze_rod'}
 TOOLS = {'sword': 'sword', 'axe': 'axe', 'pickaxe': 'pickaxe'}
-PREFIX = {'totem': 't', 'pearl': 'p', 'wind_charge': 'w', 'gap': 'g', 'mace': 'm', 'elytra': 'e', 'armor': 'r', 'crystal': 'y', 'sword': 's', 'axe': 'x', 'pickaxe': 'k',
+PREFIX = {'totem': 't', 'pearl': 'p', 'wind_charge': 'w', 'gap': 'g', 'mace': 'm', 'elytra': 'e', 'armor': 'r', 'crystal': 'y', 'egap': 'ge', 'xp_bottle': 'xb', 'breeze_rod': 'br',
+          'trident': 'tr', 'fire': 'f', 'tnt': 'tn', 'stone': 'st', 'grass': 'gr', 'effects': 'ef', 'particles': 'pa',
+          'hearts': 'he', 'hunger': 'hu', 'xp_bar': 'xp', 'sword': 's', 'axe': 'x', 'pickaxe': 'k',
           'anchor': 'a', 'cobweb': 'c', 'obsidian': 'o', 'shield': 'd', 'inventory': 'i', 'hotbar': 'h'}
 
 
@@ -154,8 +157,115 @@ def save_preview(cat, sid, img):
     return img.size
 
 
+# ---------------------------------------------------------------- Resourcepack-Kategorien
+# Kategorie → Datei-Muster (relativ zu assets/minecraft). Diese Dateien landen später 1:1 im erzeugten Pack.
+RP_CATEGORIES = {
+    'trident': ['textures/item/trident.png', 'textures/entity/trident.png'],
+    'fire': ['textures/block/fire_0.png', 'textures/block/fire_1.png'],
+    'tnt': ['textures/block/tnt_side.png', 'textures/block/tnt_top.png', 'textures/block/tnt_bottom.png'],
+    'stone': ['textures/block/stone.png'],
+    'grass': ['textures/block/grass_block_top.png', 'textures/block/grass_block_side.png',
+              'textures/block/grass_block_side_overlay.png', 'textures/block/grass_block_snow.png'],
+    'effects': ['textures/mob_effect/*.png'],
+    'particles': ['textures/particle/*.png'],
+    'hearts': ['textures/gui/sprites/hud/heart/*.png'],
+    'hunger': ['textures/gui/sprites/hud/food_*.png'],
+    'xp_bar': ['textures/gui/sprites/hud/experience_bar_*.png'],
+}
+# Mindestens eine dieser Dateien muss da sein, sonst ist der Satz zu unvollständig
+RP_REQUIRED = {
+    'trident': ['textures/entity/trident.png', 'textures/item/trident.png'],
+    'fire': ['textures/block/fire_0.png'],
+    'hearts': ['textures/gui/sprites/hud/heart/full.png'],
+    'hunger': ['textures/gui/sprites/hud/food_full.png'],
+    'xp_bar': ['textures/gui/sprites/hud/experience_bar_progress.png', 'textures/gui/sprites/hud/experience_bar_background.png'],
+}
+
+
+def icons_hearts(d):
+    """Alte Packs (bis 1.20.1): Herzen stecken in textures/gui/icons.png → in einzelne Sprites zerlegen."""
+    f = d / 'textures/gui/icons.png'
+    if not f.exists() or sha(f) in VANILLA:
+        return {}
+    img = load(f)
+    if img is None or img.width != img.height or img.width < 256:
+        return {}
+    s = img.width / 256
+    cut = lambda x, y: img.crop((int(x * s), int(y * s), int((x + 9) * s), int((y + 9) * s)))
+    names = {'container': (16, 0), 'full': (52, 0), 'half': (61, 0), 'container_blinking': (25, 0),
+             'full_blinking': (70, 0), 'half_blinking': (79, 0)}
+    return {f'textures/gui/sprites/hud/heart/{n}.png': cut(x, y) for n, (x, y) in names.items()}
+
+
+def rp_preview(cat, imgs):
+    """Vorschaubild für eine Resourcepack-Kategorie."""
+    def first(rel):
+        im = imgs.get(rel)
+        if im is None:
+            return None
+        return im.crop((0, 0, im.width, min(im.width, im.height))) if im.height > im.width else im
+
+    def grid(items, cell=16, cols=4):
+        items = [i for i in items if i is not None][:cols * cols]
+        if not items:
+            return None
+        rows = (len(items) + cols - 1) // cols
+        out = Image.new('RGBA', (cols * cell, rows * cell), (0, 0, 0, 0))
+        for i, im in enumerate(items):
+            fr = im.crop((0, 0, im.width, min(im.width, im.height)))
+            out.alpha_composite(fr.resize((cell, cell), Image.NEAREST), ((i % cols) * cell, (i // cols) * cell))
+        return out
+
+    if cat == 'trident':
+        p = first('textures/item/trident.png')
+        if p is None:
+            e = imgs['textures/entity/trident.png']
+            p = e.crop((0, 0, e.width // 2, e.height))
+        return p
+    if cat == 'fire':
+        return first('textures/block/fire_0.png')
+    if cat == 'tnt':
+        return first('textures/block/tnt_side.png') or first('textures/block/tnt_top.png')
+    if cat == 'stone':
+        return first('textures/block/stone.png')
+    if cat == 'grass':
+        side = first('textures/block/grass_block_side.png')
+        top = first('textures/block/grass_block_top.png')
+        base = side or top
+        if base is None:
+            return None
+        base = base.copy()
+        ov = first('textures/block/grass_block_side_overlay.png')
+        if side is not None and ov is not None:  # Grasrand ist grau und wird vom Spiel grün gefärbt → hier nachfärben
+            ov = ov.convert('RGBA').resize(base.size, Image.NEAREST)
+            tint = Image.new('RGBA', ov.size, (124, 189, 107, 255))
+            colored = Image.blend(ov, tint, 0.6)
+            base.paste(colored, (0, 0), ov.split()[3])
+        elif side is None:
+            tint = Image.new('RGBA', base.size, (124, 189, 107, 255))
+            base = Image.blend(base, tint, 0.55)
+        return base
+    if cat in ('effects', 'particles'):
+        return grid([imgs[k] for k in sorted(imgs)])
+    if cat == 'hearts':
+        order = ['full', 'half', 'container', 'full_blinking', 'absorbing_full', 'withered_full', 'frozen_full', 'poisoned_full']
+        return grid([imgs.get(f'textures/gui/sprites/hud/heart/{n}.png') for n in order], 18, 4)
+    if cat == 'hunger':
+        order = ['food_full', 'food_half', 'food_empty', 'food_full_hunger', 'food_half_hunger', 'food_empty_hunger']
+        return grid([imgs.get(f'textures/gui/sprites/hud/{n}.png') for n in order], 18, 3)
+    if cat == 'xp_bar':
+        bg = imgs.get('textures/gui/sprites/hud/experience_bar_background.png')
+        pr = imgs.get('textures/gui/sprites/hud/experience_bar_progress.png')
+        base = (bg or pr).convert('RGBA').resize((182, 5), Image.NEAREST)
+        if bg is not None and pr is not None:
+            p = pr.convert('RGBA').resize((182, 5), Image.NEAREST).crop((0, 0, 120, 5))
+            base.alpha_composite(p, (0, 0))
+        return base
+    return None
+
+
 # ---------------------------------------------------------------- aufräumen
-for sub in ['textures/item', 'textures/block', 'textures/gui', 'textures/preview', 'textures/entity/shield', 'textures/entity/elytra', 'textures/entity/armor', 'textures/entity/crystal/pack', 'items', 'models']:
+for sub in ['textures/item', 'textures/block', 'textures/gui', 'textures/preview', 'textures/entity/shield', 'textures/entity/elytra', 'textures/entity/armor', 'textures/entity/crystal/pack', 'rp', 'items', 'models']:
     shutil.rmtree(A / sub, ignore_errors=True)
 
 packs = []
@@ -298,6 +408,45 @@ for d in packs:
                 write_json(A / f'models/block/obsidian/{sid}.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'daristyles:block/obsidian/{sid}'}})
                 write_json(A / f'items/obsidian/{sid}.json', {'model': {'type': 'minecraft:model', 'model': f'daristyles:block/obsidian/{sid}'}})
                 add('obsidian', name, sid, accent(img), frames(img), '', img)
+
+    # ---- Resourcepack-Kategorien (werden von der Mod in ein eigenes Pack kopiert, Wechsel = Neuladen)
+    for cat, patterns in RP_CATEGORIES.items():
+        files = {}
+        for pat in patterns:
+            for f in d.glob(pat):
+                if f.is_file() and f.suffix == '.png' and sha(f) not in VANILLA:
+                    files[f.relative_to(d).as_posix()] = f
+        if cat == 'hearts' and not files:
+            files = icons_hearts(d)
+        if not files or (cat in RP_REQUIRED and not any(r in files for r in RP_REQUIRED[cat])):
+            continue
+        key = tuple(sorted((rel, sha(f) if isinstance(f, Path) else hashlib.sha1(f.tobytes()).hexdigest()) for rel, f in files.items()))
+        if key in seen[cat]:
+            continue
+        imgs = {rel: (load(f) if isinstance(f, Path) else f) for rel, f in files.items()}
+        imgs = {rel: im for rel, im in imgs.items() if im is not None}
+        if not imgs:
+            continue
+        prev = rp_preview(cat, imgs)
+        if prev is None or blocked(cat, prev):
+            continue
+        seen[cat].add(key)
+        sid = new_id(cat, name)
+        for rel, im in imgs.items():
+            dst = A / 'rp' / cat / sid / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            im.save(dst)
+            src = files[rel]
+            if isinstance(src, Path):
+                mc = Path(str(src) + '.mcmeta')
+                if mc.exists():
+                    try:
+                        anim = json.loads(mc.read_text(encoding='utf-8-sig')).get('animation')
+                        if isinstance(anim, dict):
+                            write_json(Path(str(dst) + '.mcmeta'), {'animation': anim})
+                    except Exception:
+                        pass
+        add(cat, name, sid, accent(prev), 1, str(len(imgs)), prev)
 
     # ---- Kristall (nur neue, die es noch nicht als eigenen Style gibt)
     f = d / 'textures/entity/end_crystal/end_crystal.png'

@@ -24,7 +24,8 @@ public final class StyleRouter {
 			Map.entry("respawn_anchor", "anchor"),
 			Map.entry("cobweb", "cobweb"),
 			Map.entry("golden_apple", "gap"),
-			Map.entry("enchanted_golden_apple", "gap"),
+			Map.entry("enchanted_golden_apple", "egap"),
+			Map.entry("experience_bottle", "xp_bottle"),
 			Map.entry("obsidian", "obsidian"),
 			Map.entry("mace", "mace"),
 			Map.entry("elytra", "elytra")

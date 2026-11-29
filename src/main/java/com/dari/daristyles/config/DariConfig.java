@@ -63,6 +63,9 @@ public final class DariConfig {
 	/** Kristall aus Teilen ("glass", "core", "base" → Kristall-Style-ID). Aktiv, wenn crystalStyle = "mix". */
 	public Map<String, String> crystalMix = new HashMap<>();
 
+	/** Gespeicherte Presets: Name → Gesamt-Setup (Reihenfolge bleibt erhalten). */
+	public Map<String, Preset> presets = new java.util.LinkedHashMap<>();
+
 	/** Eigene Farbe je Kategorie ("crystal", "totem", ...) als RGB, wird über die Textur gelegt. */
 	public Map<String, Integer> tints = new HashMap<>();
 
@@ -138,6 +141,7 @@ public final class DariConfig {
 		if (hotbarMix == null) hotbarMix = new HashMap<>();
 		if (crystalMix == null) crystalMix = new HashMap<>();
 		if (tints == null) tints = new HashMap<>();
+		if (presets == null) presets = new java.util.LinkedHashMap<>();
 		migrate("totem", totemStyle);
 		migrate("sword", swordStyle);
 		migrate("anchor", anchorStyle);
