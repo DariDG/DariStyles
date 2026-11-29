@@ -42,3 +42,6 @@ replay_*.log
 # Quell-Texturepacks (gross, fremde Rechte)
 texturepacks/
 release/
+
+# Lokale Liste, aus welchen Packs die Styles stammen (nicht veröffentlichen)
+tools/pack_credits.local.txt

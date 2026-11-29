@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "daristyles:block/cobweb/c_xkevin02x_black_blue_private",
-    "particle": "daristyles:block/cobweb/c_xkevin02x_black_blue_private"
-  }
-}

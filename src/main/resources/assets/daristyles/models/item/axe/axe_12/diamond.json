@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/axe/axe_12/diamond"
+  }
+}

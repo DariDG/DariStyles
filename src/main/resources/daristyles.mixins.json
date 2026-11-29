@@ -6,8 +6,11 @@
 		"AnchorModelMixin",
 		"EndCrystalModelMixin",
 		"EndCrystalRendererMixin",
+		"EquipmentLayerMixin",
 		"GuiTextureMixin",
 		"ItemModelResolverMixin",
+		"ItemStackRenderStateAccessor",
+		"ShieldRendererMixin",
 		"SkyRendererMixin"
 	],
 	"injectors": {

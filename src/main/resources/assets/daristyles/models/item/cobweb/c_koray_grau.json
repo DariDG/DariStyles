@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "daristyles:block/cobweb/c_koray_grau"
-  }
-}

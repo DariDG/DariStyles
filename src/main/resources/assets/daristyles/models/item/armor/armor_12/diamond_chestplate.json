@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/armor/armor_12/diamond_chestplate"
+  }
+}

@@ -1,6 +1,8 @@
 package com.dari.daristyles;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.util.ARGB;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -26,5 +28,10 @@ public final class VersionHooks {
 		if (mc.player != null) {
 			mc.player.displayClientMessage(message, false);
 		}
+	}
+
+	/** Färbt eine Item-Ebene ein (Mixer-Farbe). Wirkt auf Quads mit tintindex 0 – das sind normale flache Items. */
+	public static void applyTint(ItemStackRenderState.LayerRenderState layer, int rgb) {
+		layer.prepareTintLayers(1)[0] = ARGB.opaque(rgb);
 	}
 }

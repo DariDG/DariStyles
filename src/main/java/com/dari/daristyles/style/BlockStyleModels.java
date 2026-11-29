@@ -15,7 +15,7 @@ import java.util.Map;
 
 /**
  * Lädt die Blockmodelle der Block-Styles zusätzlich zu den Vanilla-Modellen:
- * Respawn-Anker (5 Modelle je Style, eins pro Ladung) und Spinnennetz (1 Modell je Style).
+ * Respawn-Anker (5 Modelle je Style, eins pro Ladung), Spinnennetz und Obsidian (je 1 Modell).
  *
  * Das Austauschen passiert im Block-Mixin (AnchorModelMixin, je Minecraft-Version eigene Datei).
  * Die Typen sind bewusst "roh" (ohne BlockStateModel), weil diese Klasse in 1.21.11 und 26.2
@@ -26,6 +26,7 @@ public final class BlockStyleModels {
 
 	private static final Map<String, ExtraModelKey[]> ANCHOR = new HashMap<>();
 	private static final Map<String, ExtraModelKey> COBWEB = new HashMap<>();
+	private static final Map<String, ExtraModelKey> OBSIDIAN = new HashMap<>();
 
 	private BlockStyleModels() {
 	}
@@ -42,6 +43,9 @@ public final class BlockStyleModels {
 			for (PackStyle style : PackStyles.get("cobweb")) {
 				COBWEB.put(style.id(), add(context, "block/cobweb/" + style.id()));
 			}
+			for (PackStyle style : PackStyles.get("obsidian")) {
+				OBSIDIAN.put(style.id(), add(context, "block/obsidian/" + style.id()));
+			}
 		});
 	}
 
@@ -50,6 +54,12 @@ public final class BlockStyleModels {
 		ExtraModelKey key = ExtraModelKey.create(modelId::toString);
 		context.addModel(key, SimpleUnbakedExtraModel.blockStateModel(modelId));
 		return key;
+	}
+
+	private static @Nullable Object single(String category, Map<String, ExtraModelKey> keys) {
+		PackStyle style = StyleRouter.selected(category);
+		ExtraModelKey key = style == null ? null : keys.get(style.id());
+		return key == null ? null : Minecraft.getInstance().getModelManager().getModel(key);
 	}
 
 	/** Modell des gewählten Styles für diesen Block, oder {@code null} = Vanilla benutzen. */
@@ -61,9 +71,10 @@ public final class BlockStyleModels {
 			return keys == null || charge < 0 || charge > 4 ? null : Minecraft.getInstance().getModelManager().getModel(keys[charge]);
 		}
 		if (state.is(Blocks.COBWEB)) {
-			PackStyle style = StyleRouter.selected("cobweb");
-			ExtraModelKey key = style == null ? null : COBWEB.get(style.id());
-			return key == null ? null : Minecraft.getInstance().getModelManager().getModel(key);
+			return single("cobweb", COBWEB);
+		}
+		if (state.is(Blocks.OBSIDIAN)) {
+			return single("obsidian", OBSIDIAN);
 		}
 		return null;
 	}

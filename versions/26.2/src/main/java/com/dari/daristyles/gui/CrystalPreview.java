@@ -2,9 +2,9 @@ package com.dari.daristyles.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.client.renderer.entity.state.EndCrystalRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityTypes;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -31,9 +31,15 @@ public final class CrystalPreview {
 	 * @param showBase   ob die Bedrock-Platte darunter gezeigt wird (von Spielern gesetzte Kristalle haben keine)
 	 */
 	public void render(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, float ageInTicks, boolean showBase) {
+		render(g, x0, y0, x1, y1, ageInTicks, showBase, null);
+	}
+
+	/** Wie oben, zeigt aber den Kristall-Style {@code styleId} statt des gewählten (Vorschau beim Drüberfahren). */
+	public void render(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, float ageInTicks, boolean showBase, @Nullable String styleId) {
 		// Jedes Bild einen neuen State: der Bild-im-Bild-Renderer vergleicht States, ein wiederverwendetes
 		// Objekt könnte als "unverändert" gelten und ein altes Bild zeigen.
-		EndCrystalRenderState state = new EndCrystalRenderState();
+		PreviewCrystalState state = new PreviewCrystalState();
+		state.styleId = styleId;
 		state.entityType = EntityTypes.END_CRYSTAL;
 		state.ageInTicks = ageInTicks;
 		state.showsBottom = showBase;

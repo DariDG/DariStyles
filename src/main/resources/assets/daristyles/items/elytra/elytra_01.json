@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:broken",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "daristyles:item/elytra/elytra_01"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "daristyles:item/elytra/elytra_01_broken"
+    }
+  }
+}

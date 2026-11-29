@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "daristyles:block/anchor/a_freddihd23_bday_pack_cpvp_edit/bottom",
-    "side": "daristyles:block/anchor/a_freddihd23_bday_pack_cpvp_edit/side0",
-    "top": "daristyles:block/anchor/a_freddihd23_bday_pack_cpvp_edit/top_off"
-  }
-}

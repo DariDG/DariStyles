@@ -25,53 +25,70 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Das DariStyles-Menü (Hotkey B).
  *
  * <pre>
  * ┌───────────────────────────────────────────────────────────┐
- * │ DariStyles  PvP Styles                          ● Offline │  Kopfzeile
- * │ [◆][T][●][~][/][⚒][⛏][▣][#][▤][▭][☁]  Kategorie-Name     │  Kategorie-Tabs
+ * │ DariStyles  PvP Styles                  [Update] ● Status │  Kopfzeile
+ * │ [◆][T][●][~][🍎][/][⚒][⛏][…]                          │  Kategorie-Tabs (Symbole)
+ * │ Kategorie-Name · 35 Styles                                │
  * ├──────────────────────────────────────┬────────────────────┤
- * │ Style-Kacheln (scrollbar)            │  Vorschau          │
+ * │ Style-Kacheln (scrollbar)            │  Vorschau (3D)     │
  * │                                      │  Name / Text       │
  * └──────────────────────────────────────┴────────────────────┘
  * </pre>
+ * Maus über einer Kachel → die Vorschau zeigt diesen Style, ohne ihn auszuwählen.
  */
 public class StylesScreen extends Screen {
 
 	/** Wie die Vorschau einer Kategorie aussieht. */
-	private enum Kind { CRYSTAL, ITEM, TOOL, GUI, SKY }
+	private enum Kind { CRYSTAL, ITEM, TOOL, ARMOR, GUI, SKY, MIXER }
 
 	/** Alle Kategorien – Reihenfolge = Reihenfolge der Tabs. */
 	private enum Category {
-		CRYSTAL("crystal", Kind.CRYSTAL, "textures/item/end_crystal.png"),
-		TOTEM("totem", Kind.ITEM, "textures/item/totem_of_undying.png"),
-		PEARL("pearl", Kind.ITEM, "textures/item/ender_pearl.png"),
-		WIND_CHARGE("wind_charge", Kind.ITEM, "textures/item/wind_charge.png"),
-		SWORD("sword", Kind.TOOL, "textures/item/diamond_sword.png"),
-		AXE("axe", Kind.TOOL, "textures/item/diamond_axe.png"),
-		PICKAXE("pickaxe", Kind.TOOL, "textures/item/diamond_pickaxe.png"),
-		ANCHOR("anchor", Kind.ITEM, "textures/block/respawn_anchor_side4.png"),
-		COBWEB("cobweb", Kind.ITEM, "textures/block/cobweb.png"),
-		INVENTORY("inventory", Kind.GUI, "textures/item/bundle.png"),
-		HOTBAR("hotbar", Kind.GUI, "textures/gui/sprites/hud/hotbar_selection.png"),
-		SKY("sky", Kind.SKY, "textures/block/daylight_detector_top.png");
+		CRYSTAL("crystal", Kind.CRYSTAL, "textures/item/end_crystal.png", null),
+		TOTEM("totem", Kind.ITEM, "textures/item/totem_of_undying.png", "totem_of_undying"),
+		PEARL("pearl", Kind.ITEM, "textures/item/ender_pearl.png", "ender_pearl"),
+		WIND_CHARGE("wind_charge", Kind.ITEM, "textures/item/wind_charge.png", "wind_charge"),
+		GAP("gap", Kind.ITEM, "textures/item/golden_apple.png", "golden_apple"),
+		SWORD("sword", Kind.TOOL, "textures/item/diamond_sword.png", null),
+		AXE("axe", Kind.TOOL, "textures/item/diamond_axe.png", null),
+		PICKAXE("pickaxe", Kind.TOOL, "textures/item/diamond_pickaxe.png", null),
+		MACE("mace", Kind.ITEM, "textures/item/mace.png", "mace"),
+		ARMOR("armor", Kind.ARMOR, "textures/item/diamond_chestplate.png", null),
+		SHIELD("shield", Kind.ITEM, "textures/entity/shield_base_nopattern.png", "shield"),
+		ELYTRA("elytra", Kind.ITEM, "textures/item/elytra.png", "elytra"),
+		ANCHOR("anchor", Kind.ITEM, "textures/block/respawn_anchor_side4.png", "respawn_anchor"),
+		OBSIDIAN("obsidian", Kind.ITEM, "textures/block/obsidian.png", "obsidian"),
+		COBWEB("cobweb", Kind.ITEM, "textures/block/cobweb.png", "cobweb"),
+		INVENTORY("inventory", Kind.GUI, "textures/item/bundle.png", null),
+		HOTBAR("hotbar", Kind.GUI, "textures/gui/sprites/hud/hotbar_selection.png", null),
+		SKY("sky", Kind.SKY, "textures/block/daylight_detector_top.png", null),
+		MIXER("mixer", Kind.MIXER, "textures/item/brush.png", null);
 
 		final String key;
 		final Kind kind;
 		final Tex icon;
+		/** Vanilla-Item für die 3D-Vorschau (nur Kind.ITEM). */
+		final @Nullable String item;
 
-		Category(String key, Kind kind, String iconPath) {
+		Category(String key, Kind kind, String iconPath, @Nullable String item) {
 			this.key = key;
 			this.kind = kind;
+			this.item = item;
 			Identifier id = Identifier.withDefaultNamespace(iconPath);
-			// Hotbar-Auswahl ist 24x23, alles andere 16x16 (erstes Bild)
-			this.icon = key.equals("hotbar") ? Tex.full(id, 24, 23) : new Tex(id, 0, 0, 16, 16, 16, 16);
+			this.icon = switch (key) {
+				case "hotbar" -> Tex.full(id, 24, 23);
+				case "shield" -> new Tex(id, 1, 1, 12, 22, 64, 64); // Vorderseite der Schild-Platte
+				default -> new Tex(id, 0, 0, 16, 16, 16, 16);
+			};
 		}
 
 		Component title() {
@@ -80,11 +97,13 @@ public class StylesScreen extends Screen {
 	}
 
 	private static final String[] TOOL_MATERIALS = {"wooden", "stone", "copper", "iron", "golden", "diamond", "netherite"};
+	private static final String[] ARMOR_PIECES = {"helmet", "chestplate", "leggings", "boots"};
 	private static final Identifier VANILLA_CRYSTAL = Identifier.withDefaultNamespace("textures/entity/end_crystal/end_crystal.png");
 
 	private static final int HEADER = 30;
-	private static final int TAB = 22;
-	private static final int TAB_GAP = 3;
+	private static final int TAB = 20;
+	private static final int TAB_GAP = 2;
+	private static final int TITLE_H = 14;
 	private static final int PAD = 8;
 	private static final int PREVIEW_W = 150;
 	private static final int TILE_H = 32;
@@ -94,8 +113,10 @@ public class StylesScreen extends Screen {
 	private static Category lastCategory = Category.CRYSTAL;
 
 	private final CrystalPreview preview = new CrystalPreview();
+	private final ItemPreview itemPreview = new ItemPreview();
 	private final long openedAt = Util.getMillis();
 	private final List<AbstractWidget> crystalWidgets = new ArrayList<>();
+	private MixerPanel mixer;
 
 	private Category category = lastCategory;
 	private List<StyleEntry> entries = List.of();
@@ -126,11 +147,12 @@ public class StylesScreen extends Screen {
 		Component vName = Component.translatable("gui.daristyles.vanilla");
 		Component vDesc = Component.translatable("gui.daristyles.vanilla.desc");
 		switch (cat.kind) {
+			case MIXER -> {
+			}
 			case CRYSTAL -> {
 				for (CrystalStyle s : CrystalStyles.ALL) {
 					Identifier tex = s.texture() != null ? s.texture() : VANILLA_CRYSTAL;
-					// Vorderseite des Kristall-Kerns: UV 40,8 – 8x8 in einer 64x32-Textur
-					Tex icon = new Tex(tex, 40, 8, 8, 8, 64, 32);
+					Tex icon = new Tex(tex, 40, 8, 8, 8, 64, 32); // Vorderseite des Kristall-Kerns
 					list.add(new StyleEntry(s.id(), s.displayName(), s.description(), s.accent(), icon, icon));
 				}
 			}
@@ -160,7 +182,7 @@ public class StylesScreen extends Screen {
 		};
 	}
 
-	private static Identifier toolTexture(String category, PackStyle style, String material) {
+	private static Identifier toolTexture(String category, @Nullable PackStyle style, String material) {
 		if (style != null && style.has(material)) {
 			return DariStylesClient.id("textures/item/" + category + "/" + style.id() + "/" + material + ".png");
 		}
@@ -183,12 +205,12 @@ public class StylesScreen extends Screen {
 			case SKY -> cfg.skyStyle = id;
 			default -> cfg.setStyle(cat.key, id);
 		}
-		if (cat == Category.ANCHOR || cat == Category.COBWEB) {
+		if (cat == Category.ANCHOR || cat == Category.COBWEB || cat == Category.OBSIDIAN) {
 			VersionHooks.reloadChunks(); // Blöcke stecken in Chunk-Meshes → neu bauen lassen
 		}
 	}
 
-	private StyleEntry selectedEntry() {
+	private @Nullable StyleEntry selectedEntry() {
 		String id = selectedId(category);
 		for (StyleEntry e : entries) {
 			if (e.id().equals(id)) {
@@ -215,13 +237,13 @@ public class StylesScreen extends Screen {
 
 	@Override
 	protected void init() {
-		pw = Math.min(width - 16, 480);
-		ph = Math.min(height - 16, 290);
+		pw = Math.min(width - 16, 500);
+		ph = Math.min(height - 16, 300);
 		px = (width - pw) / 2;
 		py = (height - ph) / 2;
 
 		tabsY = py + HEADER + 6;
-		int contentY = tabsY + TAB + PAD;
+		int contentY = tabsY + TAB + 4 + TITLE_H;
 		int contentH = py + ph - PAD - contentY;
 
 		prevX = px + pw - PAD - PREVIEW_W;
@@ -251,6 +273,9 @@ public class StylesScreen extends Screen {
 		crystalWidgets.add(addRenderableWidget(new DariToggle(wx, toggleY, ww, Component.translatable("gui.daristyles.option.bounce"),
 				cfg.crystalBounce, v -> cfg.crystalBounce = v, () -> accent)));
 
+		mixer = new MixerPanel(() -> accent);
+		mixer.layout(gridX, gridY - TITLE_H, gridW, gridH + TITLE_H, prevX, prevY - TITLE_H, PREVIEW_W, bottom - (prevY - TITLE_H));
+
 		switchCategory(category);
 		StyleEntry sel = selectedEntry();
 		if (sel != null) {
@@ -262,7 +287,7 @@ public class StylesScreen extends Screen {
 		return px + PAD + index * (TAB + TAB_GAP);
 	}
 
-	private Category tabAt(double mx, double my) {
+	private @Nullable Category tabAt(double mx, double my) {
 		for (Category cat : Category.values()) {
 			if (DariUi.inside(mx, my, tabX(cat.ordinal()), tabsY, TAB, TAB)) {
 				return cat;
@@ -289,7 +314,7 @@ public class StylesScreen extends Screen {
 
 	/** Index der Kachel unter der Maus, oder -1. */
 	private int tileAt(double mx, double my) {
-		if (!DariUi.inside(mx, my, gridX, gridY, gridW, gridH)) {
+		if (category.kind == Kind.MIXER || !DariUi.inside(mx, my, gridX, gridY, gridW, gridH)) {
 			return -1;
 		}
 		int tw = tileW();
@@ -312,15 +337,22 @@ public class StylesScreen extends Screen {
 		lastMouseX = mouseX;
 		lastMouseY = mouseY;
 		StyleEntry sel = selectedEntry();
-		accent = DariUi.lerpColor(accent, sel != null ? sel.accent() : DariUi.BRAND, 0.15F);
+		int hoverIndex = tileAt(mouseX, mouseY);
+		StyleEntry shown = hoverIndex >= 0 ? entries.get(hoverIndex) : sel;
+		accent = DariUi.lerpColor(accent, shown != null ? shown.accent() : DariUi.BRAND, 0.15F);
 
 		DariUi.roundRect(g, px, py, pw, ph, DariUi.PANEL, DariUi.BORDER);
 		renderHeader(g);
 		renderTabs(g, mouseX, mouseY);
-		renderGrid(g, mouseX, mouseY);
-		renderPreviewColumn(g, sel);
+		if (category.kind == Kind.MIXER) {
+			mixer.draw(g, mouseX, mouseY, delta);
+		} else {
+			renderTitle(g);
+			renderGrid(g, hoverIndex);
+			renderPreviewColumn(g, shown, shown != sel);
+		}
 
-		super.render(g, mouseX, mouseY, delta); // Regler & Schalter
+		super.render(g, mouseX, mouseY, delta); // Regler & Schalter (Kristall)
 	}
 
 	private void renderHeader(GuiGraphics g) {
@@ -363,7 +395,7 @@ public class StylesScreen extends Screen {
 	}
 
 	/** Text des Update-Knopfs je nach Zustand, oder null = keinen Knopf zeigen. */
-	private static Component updateLabel() {
+	private static @Nullable Component updateLabel() {
 		return switch (UpdateManager.state()) {
 			case AVAILABLE -> Component.translatable("gui.daristyles.update.available", UpdateManager.latestVersion());
 			case DOWNLOADING -> Component.translatable("gui.daristyles.update.downloading");
@@ -384,21 +416,25 @@ public class StylesScreen extends Screen {
 			if (selected) {
 				g.fill(x + 4, tabsY + TAB - 2, x + TAB - 4, tabsY + TAB - 1, accent);
 			}
-			drawFit(g, cat.icon, x + 3, tabsY + 3, 16, 16);
+			drawFit(g, cat.icon, x + 2, tabsY + 2, 16, 16);
 		}
-		// Name der Kategorie (beim Drüberfahren die überfahrene)
-		Category shown = hovered != null ? hovered : category;
-		int labelX = tabX(Category.values().length) + 6;
-		int count = shown == category ? entries.size() : -1;
-		g.drawString(font, shown.title(), labelX, tabsY + 3, shown == category ? DariUi.TEXT : DariUi.TEXT_MUTED, false);
-		if (count >= 0) {
-			g.drawString(font, Component.translatable("gui.daristyles.count", count), labelX, tabsY + 13,
-					DariUi.TEXT_MUTED, false);
+		// Beim Drüberfahren: Name der Kategorie rechts neben den Tabs
+		if (hovered != null) {
+			int lx = tabX(Category.values().length) + 4;
+			if (lx + font.width(hovered.title()) < px + pw - PAD) {
+				g.drawString(font, hovered.title(), lx, tabsY + 6, DariUi.TEXT_MUTED, false);
+			}
 		}
 	}
 
-	private void renderGrid(GuiGraphics g, int mouseX, int mouseY) {
-		int hovered = tileAt(mouseX, mouseY);
+	private void renderTitle(GuiGraphics g) {
+		Component title = Component.empty().append(category.title())
+				.append(Component.literal("  ·  ").withStyle(ChatFormatting.DARK_GRAY))
+				.append(Component.translatable("gui.daristyles.count", entries.size()));
+		g.drawString(font, title, gridX + 2, gridY - TITLE_H + 2, DariUi.TEXT, false);
+	}
+
+	private void renderGrid(GuiGraphics g, int hovered) {
 		String selectedId = selectedId(category);
 		int tw = tileW();
 
@@ -441,51 +477,119 @@ public class StylesScreen extends Screen {
 		}
 	}
 
-	private void renderPreviewColumn(GuiGraphics g, StyleEntry sel) {
+	/**
+	 * @param shown     der gezeigte Style (überfahrene Kachel oder gewählter)
+	 * @param isHovered true = die Maus zeigt gerade auf einen anderen als den gewählten Style
+	 */
+	private void renderPreviewColumn(GuiGraphics g, @Nullable StyleEntry shown, boolean isHovered) {
 		boolean crystals = category.kind == Kind.CRYSTAL;
-		// Ohne Regler (alle außer Kristalle) bekommt die Vorschau mehr Platz.
 		int boxH = crystals ? prevH : (py + ph - PAD - 34) - prevY;
 		int textY = crystals ? infoY : prevY + boxH + 6;
+		int x0 = prevX + 2, y0 = prevY + 2, x1 = prevX + PREVIEW_W - 2, y1 = prevY + boxH - 2;
+		float age = (Util.getMillis() - openedAt) / 50.0F;
+		String overrideId = isHovered && shown != null ? shown.id() : null;
 
 		DariUi.roundRect(g, prevX, prevY, PREVIEW_W, boxH, DariUi.PANEL_LIGHT, DariUi.BORDER);
 		g.fillGradient(prevX + 2, prevY + boxH / 2, prevX + PREVIEW_W - 2, prevY + boxH - 2,
 				DariUi.withAlpha(accent, 0x00), DariUi.withAlpha(accent, 0x38));
 
-		if (crystals) {
-			float age = (Util.getMillis() - openedAt) / 50.0F;
-			preview.render(g, prevX + 2, prevY + 2, prevX + PREVIEW_W - 2, prevY + boxH - 2, age, false);
-			Component hint = Component.translatable("gui.daristyles.drag_hint");
-			g.drawString(font, hint, prevX + (PREVIEW_W - font.width(hint)) / 2, prevY + boxH - 12,
-					DariUi.withAlpha(DariUi.TEXT_MUTED, 0xA0), false);
-		} else if (category.kind == Kind.TOOL) {
-			renderToolPreview(g, boxH);
-		} else if (sel != null) {
-			drawFit(g, sel.preview(), prevX + 10, prevY + 10, PREVIEW_W - 20, boxH - 20);
+		switch (category.kind) {
+			case CRYSTAL -> {
+				preview.render(g, x0, y0, x1, y1, age, false, overrideId);
+				Component hint = Component.translatable("gui.daristyles.drag_hint");
+				g.drawString(font, hint, prevX + (PREVIEW_W - font.width(hint)) / 2, prevY + boxH - 12,
+						DariUi.withAlpha(DariUi.TEXT_MUTED, 0xA0), false);
+			}
+			case TOOL, ARMOR -> {
+				if (!renderParts3d(g, x0, y0, x1, y1 - 12, overrideId, age, prevY + boxH - 13)) {
+					renderParts2d(g, boxH, overrideId);
+				}
+			}
+			case ITEM -> {
+				// Schild/Elytra-Rücken werden erst später gezeichnet → beim Drüberfahren das Vorschaubild zeigen
+				boolean flatOnHover = isHovered && (category == Category.SHIELD || category == Category.ELYTRA);
+				boolean drawn = !flatOnHover && category.item != null && itemPreview.render(g, x0, y0, x1, y1,
+						ItemPreview.item(category.item), age, overrideId != null ? category.key : null, overrideId);
+				if (!drawn && shown != null) {
+					drawFit(g, shown.preview(), prevX + 10, prevY + 10, PREVIEW_W - 20, boxH - 20);
+				}
+			}
+			default -> {
+				if (shown != null) {
+					drawFit(g, shown.preview(), prevX + 10, prevY + 10, PREVIEW_W - 20, boxH - 20);
+				}
+			}
 		}
 
-		if (sel != null) {
-			g.drawString(font, sel.name(), prevX + 6, textY, DariUi.TEXT, false);
-			List<FormattedCharSequence> lines = font.split(sel.description(), PREVIEW_W - 12);
+		if (shown != null) {
+			g.drawString(font, shown.name(), prevX + 6, textY, DariUi.TEXT, false);
+			if (isHovered) {
+				Component tag = Component.translatable("gui.daristyles.preview_tag");
+				g.drawString(font, tag, prevX + PREVIEW_W - 6 - font.width(tag), textY, DariUi.withAlpha(accent, 0xFF), false);
+			}
+			List<FormattedCharSequence> lines = font.split(shown.description(), PREVIEW_W - 12);
 			for (int i = 0; i < Math.min(2, lines.size()); i++) {
 				g.drawString(font, lines.get(i), prevX + 6, textY + 11 + i * 9, DariUi.TEXT_MUTED, false);
 			}
 		}
 	}
 
-	/** Alle 7 Materialien (Holz bis Netherit) des gewählten Werkzeug-Styles; fehlende = Vanilla. */
-	private void renderToolPreview(GuiGraphics g, int boxH) {
-		PackStyle style = StyleRouter.selected(category.key);
+	/** Teile eines Satzes (Werkzeug-Materialien bzw. Rüstungsteile), die der Style enthält – Vanilla: alle. */
+	private String[] parts(@Nullable PackStyle style) {
+		if (category.kind == Kind.ARMOR) {
+			if (style == null) {
+				return new String[]{"diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"};
+			}
+			List<String> items = new ArrayList<>();
+			for (String p : style.extra().split(",")) {
+				for (String piece : ARMOR_PIECES) {
+					if (p.endsWith("_" + piece)) {
+						items.add(p);
+					}
+				}
+			}
+			return items.isEmpty() ? new String[]{"diamond_chestplate"} : items.toArray(new String[0]);
+		}
+		return style != null ? style.extra().split(",") : TOOL_MATERIALS;
+	}
+
+	/** Vanilla-Item-Name eines Teils. */
+	private String partItem(String part) {
+		return category.kind == Kind.ARMOR ? part : part + "_" + category.key;
+	}
+
+	/** 3D: dreht ein Teil nach dem anderen (alle 1,5 s das nächste). */
+	private boolean renderParts3d(GuiGraphics g, int x0, int y0, int x1, int y1, @Nullable String overrideId, float age, int labelY) {
+		PackStyle style = overrideId != null ? StyleRouter.find(category.key, overrideId) : StyleRouter.selected(category.key);
+		String[] parts = parts(style);
+		String part = parts[(int) ((Util.getMillis() - openedAt) / 1500 % parts.length)];
+		boolean drawn = itemPreview.render(g, x0, y0, x1, y1, ItemPreview.item(partItem(part)), age,
+				overrideId != null ? category.key : null, overrideId);
+		if (drawn) {
+			Component label = category.kind == Kind.ARMOR
+					? Component.translatable("item.minecraft." + part)
+					: Component.translatable("gui.daristyles.material." + part);
+			g.drawString(font, label, prevX + (PREVIEW_W - font.width(label)) / 2, labelY, DariUi.withAlpha(DariUi.TEXT_MUTED, 0xC0), false);
+		}
+		return drawn;
+	}
+
+	/** 2D-Raster aller Teile (ohne geladene Welt). */
+	private void renderParts2d(GuiGraphics g, int boxH, @Nullable String overrideId) {
+		PackStyle style = overrideId != null ? StyleRouter.find(category.key, overrideId) : StyleRouter.selected(category.key);
+		String[] parts = parts(style);
 		int cols = 4;
 		int cell = Math.min((PREVIEW_W - 16) / cols, (boxH - 16) / 2) / 16 * 16;
 		int startY = prevY + (boxH - cell * 2) / 2;
-		for (int i = 0; i < TOOL_MATERIALS.length; i++) {
-			String mat = TOOL_MATERIALS[i];
+		for (int i = 0; i < parts.length && i < 8; i++) {
 			int row = i / cols;
-			int inRow = row == 0 ? cols : TOOL_MATERIALS.length - cols;
+			int inRow = Math.min(cols, parts.length - row * cols);
 			int x = prevX + (PREVIEW_W - cell * inRow) / 2 + (i % cols) * cell;
-			int y = startY + row * cell;
-			int frames = style != null && style.has(mat) ? style.frames() : 1;
-			drawFit(g, Tex.frame(toolTexture(category.key, style, mat), frames), x, y, cell, cell);
+			Identifier tex = category.kind == Kind.ARMOR
+					? (style != null ? DariStylesClient.id("textures/item/armor/" + style.id() + "/" + parts[i] + ".png")
+					: Identifier.withDefaultNamespace("textures/item/" + parts[i] + ".png"))
+					: toolTexture(category.key, style, parts[i]);
+			drawFit(g, Tex.frame(tex, style != null ? style.frames() : 1), x, startY + row * cell, cell, cell);
 		}
 	}
 
@@ -493,7 +597,7 @@ public class StylesScreen extends Screen {
 	 * Zeichnet einen Textur-Ausschnitt so groß wie möglich in ein Rechteck – Seitenverhältnis bleibt,
 	 * bei Pixel-Grafik wenn möglich ganzzahlig vergrößert (scharfe Pixel).
 	 */
-	private static void drawFit(GuiGraphics g, Tex t, int x, int y, int w, int h) {
+	static void drawFit(GuiGraphics g, Tex t, int x, int y, int w, int h) {
 		float scale = Math.min(w / (float) t.w(), h / (float) t.h());
 		if (scale >= 1.0F) {
 			scale = (float) Math.floor(scale);
@@ -504,13 +608,16 @@ public class StylesScreen extends Screen {
 				t.w(), t.h(), t.texW(), t.texH());
 	}
 
+	/** Zeichnet einen Textur-Ausschnitt genau in das Rechteck (gestreckt). */
+	static void drawFitExact(GuiGraphics g, Tex t, int x, int y, int w, int h) {
+		g.blit(RenderPipelines.GUI_TEXTURED, t.id(), x, y, t.u(), t.v(), Math.max(1, w), Math.max(1, h),
+				t.w(), t.h(), t.texW(), t.texH());
+	}
+
 	// ------------------------------------------------------------------ Eingabe
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (super.mouseClicked(event, doubleClick)) {
-			return true; // Regler/Schalter haben den Klick genommen
-		}
 		double mx = event.x(), my = event.y();
 
 		if (updateW > 0 && UpdateManager.state() == UpdateManager.State.AVAILABLE
@@ -527,6 +634,13 @@ public class StylesScreen extends Screen {
 			}
 			AbstractWidget.playButtonClickSound(minecraft.getSoundManager());
 			return true;
+		}
+
+		if (category.kind == Kind.MIXER) {
+			return mixer.mouseClicked(event, doubleClick);
+		}
+		if (super.mouseClicked(event, doubleClick)) {
+			return true; // Regler/Schalter haben den Klick genommen
 		}
 
 		int tile = tileAt(mx, my);
@@ -549,6 +663,9 @@ public class StylesScreen extends Screen {
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		if (category.kind == Kind.MIXER && mixer.mouseDragged(event, dx, dy)) {
+			return true;
+		}
 		if (draggingPreview) {
 			preview.drag(dx, dy);
 			return true;
@@ -559,20 +676,26 @@ public class StylesScreen extends Screen {
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
 		draggingPreview = false;
+		if (category.kind == Kind.MIXER && mixer.mouseReleased(event)) {
+			return true;
+		}
 		return super.mouseReleased(event);
 	}
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-		if (DariUi.inside(mx, my, gridX, gridY, gridW, gridH)) {
-			scroll -= scrollY * 18;
-			clampScroll();
-			return true;
-		}
-		if (tabAt(mx, my) != null || DariUi.inside(mx, my, px, tabsY, pw, TAB)) {
+		if (DariUi.inside(mx, my, px, tabsY, pw, TAB)) {
 			// Mausrad über den Tabs → Kategorie wechseln
 			int next = Math.floorMod(category.ordinal() + (scrollY < 0 ? 1 : -1), Category.values().length);
 			switchCategory(Category.values()[next]);
+			return true;
+		}
+		if (category.kind == Kind.MIXER) {
+			return mixer.mouseScrolled(mx, my, scrollY) || super.mouseScrolled(mx, my, scrollX, scrollY);
+		}
+		if (DariUi.inside(mx, my, gridX, gridY, gridW, gridH)) {
+			scroll -= scrollY * 18;
+			clampScroll();
 			return true;
 		}
 		return super.mouseScrolled(mx, my, scrollX, scrollY);

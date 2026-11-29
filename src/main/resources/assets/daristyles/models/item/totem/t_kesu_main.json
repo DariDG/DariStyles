@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "daristyles:item/totem/t_kesu_main"
-  }
-}

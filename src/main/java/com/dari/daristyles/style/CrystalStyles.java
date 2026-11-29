@@ -16,7 +16,7 @@ public final class CrystalStyles {
 
 	public static final CrystalStyle VANILLA = new CrystalStyle("vanilla", null, 0xFFB57EDC);
 
-	public static final List<CrystalStyle> ALL = List.of(
+	private static final List<CrystalStyle> BUILTIN = List.of(
 			VANILLA,
 			CrystalStyle.of("amethyst", 0xFFA45EE5),
 			CrystalStyle.of("bloodmoon", 0xFFE0303A),
@@ -26,7 +26,7 @@ public final class CrystalStyles {
 			CrystalStyle.of("void", 0xFF5A3D8A),
 			CrystalStyle.of("sakura", 0xFFFF9CC8),
 
-			// --- Aus Texturepacks (Quelle siehe assets/daristyles/CREDITS.txt) ---
+			// --- Aus Texturepacks (Herkunft nur lokal: tools/pack_credits.local.txt) ---
 			CrystalStyle.of("lavender", 0xFF9C83FB),
 			CrystalStyle.of("ocean", 0xFF386DAC),
 			CrystalStyle.of("shadow", 0xFF727272),
@@ -56,11 +56,25 @@ public final class CrystalStyles {
 			CrystalStyle.of("cherry", 0xFFF38B8D)
 	);
 
+	/** Alle Kristall-Styles: eingebaute + automatisch aus Packs importierte (PackStyles "crystal"). */
+	public static final List<CrystalStyle> ALL = build();
+
+	private static List<CrystalStyle> build() {
+		List<CrystalStyle> list = new java.util.ArrayList<>(BUILTIN);
+		for (PackStyle p : PackStyles.get("crystal")) {
+			list.add(new CrystalStyle(p.id(), com.dari.daristyles.DariStylesClient.id("textures/entity/crystal/pack/" + p.id() + ".png"), p.accent()));
+		}
+		return List.copyOf(list);
+	}
+
 	private CrystalStyles() {
 	}
 
 	/** Findet einen Style per ID, sonst Vanilla. */
 	public static CrystalStyle byId(String id) {
+		if (CrystalMix.ID.equals(id)) {
+			return CrystalMix.style(); // Kristall aus Teilen (Mixer)
+		}
 		for (CrystalStyle style : ALL) {
 			if (style.id().equals(id)) {
 				return style;

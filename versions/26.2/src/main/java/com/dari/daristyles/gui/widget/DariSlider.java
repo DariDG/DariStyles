@@ -21,6 +21,8 @@ public class DariSlider extends AbstractSliderButton {
 	private final int max;
 	private final IntConsumer setter;
 	private final IntSupplier accent;
+	private final String suffix;
+	private final int step;
 
 	/**
 	 * @param getter liefert den aktuellen Wert (z. B. aus der Config)
@@ -29,24 +31,38 @@ public class DariSlider extends AbstractSliderButton {
 	 */
 	public DariSlider(int x, int y, int width, Component label, int min, int max,
 					  IntSupplier getter, IntConsumer setter, IntSupplier accent) {
+		this(x, y, width, label, min, max, getter, setter, accent, "%", 5);
+	}
+
+	/** @param suffix Einheit hinter dem Wert ("%", "°") @param step Raster, auf das gerundet wird */
+	public DariSlider(int x, int y, int width, Component label, int min, int max,
+					  IntSupplier getter, IntConsumer setter, IntSupplier accent, String suffix, int step) {
 		super(x, y, width, 20, Component.empty(), (double) (getter.getAsInt() - min) / (max - min));
 		this.label = label;
 		this.min = min;
 		this.max = max;
 		this.setter = setter;
 		this.accent = accent;
+		this.suffix = suffix;
+		this.step = Math.max(1, step);
+		updateMessage();
+	}
+
+	/** Setzt den Regler von außen (z. B. beim Wechsel des Ziels im Farb-Mixer). */
+	public void setIntValue(int v) {
+		this.value = Mth.clamp((double) (v - min) / (max - min), 0.0, 1.0);
 		updateMessage();
 	}
 
 	public int intValue() {
 		// Auf 5er-Schritte runden, damit die Werte "glatt" sind.
 		int raw = (int) Math.round(min + value * (max - min));
-		return Mth.clamp(Math.round(raw / 5.0F) * 5, min, max);
+		return Mth.clamp(Math.round(raw / (float) step) * step, min, max);
 	}
 
 	@Override
 	protected void updateMessage() {
-		setMessage(Component.empty().append(label).append(": " + intValue() + "%"));
+		setMessage(Component.empty().append(label).append(": " + intValue() + suffix));
 	}
 
 	@Override
@@ -62,7 +78,7 @@ public class DariSlider extends AbstractSliderButton {
 
 		// Beschriftung links, Wert rechts
 		g.text(font, label, getX(), getY() + 1, hot ? DariUi.TEXT : DariUi.TEXT_MUTED, false);
-		String valueText = intValue() + "%";
+		String valueText = intValue() + suffix;
 		g.text(font, valueText, getRight() - font.width(valueText), getY() + 1, DariUi.TEXT, false);
 
 		// Leiste

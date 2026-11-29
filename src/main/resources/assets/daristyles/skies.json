@@ -1,12 +1,512 @@
 [
  {
-  "id": "k_0cole_ninjago_bsky",
-  "name": "0Cole Ninjago bSky",
-  "accent": 4279671784,
-  "preview": "daristyles:textures/sky/k_0cole_ninjago_bsky/preview.png",
+  "id": "sky_01",
+  "color": "orange",
+  "number": 1,
+  "accent": 4290483311,
+  "preview": "daristyles:textures/sky/sky_01/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_0cole_ninjago_bsky/layer0.png",
+    "texture": "daristyles:textures/sky/sky_01/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_01/layer1.png",
+    "blend": "screen",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_02",
+  "color": "blue",
+  "number": 1,
+  "accent": 4282559474,
+  "preview": "daristyles:textures/sky/sky_02/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_02/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_02/layer1.png",
+    "blend": "screen",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_03",
+  "color": "blue",
+  "number": 2,
+  "accent": 4283861207,
+  "preview": "daristyles:textures/sky/sky_03/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_03/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     12750,
+     12833,
+     13166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_03/layer1.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_03/layer2.png",
+    "blend": "screen",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_04",
+  "color": "blue",
+  "number": 3,
+  "accent": 4282559474,
+  "preview": "daristyles:textures/sky/sky_04/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_04/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_04/layer1.png",
+    "blend": "screen",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_05",
+  "color": "blue",
+  "number": 4,
+  "accent": 4284585409,
+  "preview": "daristyles:textures/sky/sky_05/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_05/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     12750,
+     12833,
+     13166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_05/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     22750,
+     23166,
+     23333,
+     83
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_05/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_05/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     11500,
+     14000,
+     21666,
+     166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_05/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_05/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     11833,
+     12500,
+     12666,
+     13333
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_05/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     22666,
+     23000,
+     23499,
+     23833
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_06",
+  "color": "blue",
+  "number": 5,
+  "accent": 4278476282,
+  "preview": "daristyles:textures/sky/sky_06/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_06/layer0.png",
+    "blend": "replace",
+    "rotate": false,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": null,
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_06/layer1.png",
+    "blend": "replace",
+    "rotate": false,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": null,
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_06/layer1.png",
+    "blend": "replace",
+    "rotate": false,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": null,
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_06/layer2.png",
+    "blend": "screen",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_06/layer3.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     12750,
+     12833,
+     13166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_06/layer3.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     22750,
+     23166,
+     23333,
+     83
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_06/layer4.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_07",
+  "color": "blue",
+  "number": 6,
+  "accent": 4279671784,
+  "preview": "daristyles:textures/sky/sky_07/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_07/layer0.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -28,7 +528,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_0cole_ninjago_bsky/layer0.png",
+    "texture": "daristyles:textures/sky/sky_07/layer0.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -50,7 +550,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_0cole_ninjago_bsky/layer0.png",
+    "texture": "daristyles:textures/sky/sky_07/layer0.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -74,381 +574,14 @@
   ]
  },
  {
-  "id": "k_1_21_8",
-  "name": "1.21.8",
-  "accent": 4283585708,
-  "preview": "daristyles:textures/sky/k_1_21_8/preview.png",
+  "id": "sky_08",
+  "color": "orange",
+  "number": 2,
+  "accent": 4292323950,
+  "preview": "daristyles:textures/sky/sky_08/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_1_21_8/layer0.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12000,
-     12750,
-     12833,
-     13166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_1_21_8/layer1.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_1_21_8/layer1.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11500,
-     12333
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_1_21_8/layer2.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12000,
-     13000,
-     22416,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_8l1iamo_private_black",
-  "name": "8L1iamo Private Black",
-  "accent": 4280518619,
-  "preview": "daristyles:textures/sky/k_8l1iamo_private_black/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_8l1iamo_private_black/layer0.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12000,
-     12750,
-     12833,
-     13166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_8l1iamo_private_black/layer0.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23000,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_8l1iamo_private_black/layer1.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_5kesu_0private_2",
-  "name": "5kesu 0private 2",
-  "accent": 4290483311,
-  "preview": "daristyles:textures/sky/k_5kesu_0private_2/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_5kesu_0private_2/layer0.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_5kesu_0private_2/layer1.png",
-    "blend": "screen",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_dhitboxes_hacks_purple",
-  "name": "dHitboxes hacks Purple",
-  "accent": 4282559474,
-  "preview": "daristyles:textures/sky/k_dhitboxes_hacks_purple/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_purple/layer0.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_purple/layer1.png",
-    "blend": "screen",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_kesu_mashup",
-  "name": "kesu mashup",
-  "accent": 4283861207,
-  "preview": "daristyles:textures/sky/k_kesu_mashup/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_kesu_mashup/layer0.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12000,
-     12750,
-     12833,
-     13166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_mashup/layer1.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_mashup/layer2.png",
-    "blend": "screen",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_kesu_private_converted",
-  "name": "kesu private converted",
-  "accent": 4282559474,
-  "preview": "daristyles:textures/sky/k_kesu_private_converted/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_kesu_private_converted/layer0.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_private_converted/layer1.png",
-    "blend": "screen",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_priv_pack",
-  "name": "priv pack",
-  "accent": 4284585409,
-  "preview": "daristyles:textures/sky/k_priv_pack/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_priv_pack/layer0.png",
+    "texture": "daristyles:textures/sky/sky_08/layer0.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -468,7 +601,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_priv_pack/layer0.png",
+    "texture": "daristyles:textures/sky/sky_08/layer0.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -488,7 +621,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_priv_pack/layer0.png",
+    "texture": "daristyles:textures/sky/sky_08/layer1.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -500,15 +633,15 @@
     "fade": [
      23500,
      0,
-     11833,
-     12666
+     11500,
+     12333
     ],
     "weather": [
      "clear"
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_priv_pack/layer0.png",
+    "texture": "daristyles:textures/sky/sky_08/layer2.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -528,7 +661,27 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_priv_pack/layer0.png",
+    "texture": "daristyles:textures/sky/sky_08/layer3.png",
+    "blend": "burn",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     13500,
+     13833,
+     22333,
+     22666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer4.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -548,7 +701,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_priv_pack/layer0.png",
+    "texture": "daristyles:textures/sky/sky_08/layer5.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -568,7 +721,527 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_priv_pack/layer0.png",
+    "texture": "daristyles:textures/sky/sky_08/layer5.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     22666,
+     23000,
+     23499,
+     23833
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer6.png",
+    "blend": "add",
+    "rotate": false,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     22250,
+     0,
+     11500,
+     13250
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer7.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     18000,
+     18016,
+     18050,
+     18066
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer7.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     18000,
+     18016,
+     18050,
+     18066
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer8.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     -1.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     18166,
+     18183,
+     18216,
+     18233
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer7.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     18583,
+     18600,
+     18633,
+     18650
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer8.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     -1.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     13983,
+     14000,
+     14033,
+     14050
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer8.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     -1.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     15950,
+     15966,
+     16017,
+     16033
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer9.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     1.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     16950,
+     16966,
+     17017,
+     17033
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer9.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     1.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     14916,
+     14933,
+     14983,
+     15000
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer9.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     1.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     19900,
+     19916,
+     19967,
+     19983
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer7.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "fade": [
+     21583,
+     21600,
+     21633,
+     21650
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer10.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     14583,
+     14600,
+     14633,
+     14650
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer10.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     16566,
+     16583,
+     16616,
+     16633
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer10.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     19566,
+     19583,
+     19616,
+     19633
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer11.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     -1.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     13916,
+     13933,
+     13983,
+     14000
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer11.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     -1.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     16750,
+     16766,
+     16817,
+     16833
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer11.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     -1.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     21750,
+     21766,
+     21817,
+     21833
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer12.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 200.0,
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "fade": [
+     15616,
+     15633,
+     15683,
+     15700
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     12750,
+     12833,
+     13166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer0.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     22750,
+     23166,
+     23333,
+     83
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer1.png",
+    "blend": "screen",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer2.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     11500,
+     14000,
+     21666,
+     166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer3.png",
+    "blend": "burn",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     13500,
+     13833,
+     22333,
+     22666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer4.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer5.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fade": [
+     11833,
+     12500,
+     12666,
+     13333
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_08/layer5.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -590,79 +1263,15 @@
   ]
  },
  {
-  "id": "k_swight_pack_v2_1_21_4",
-  "name": "Swight Pack V2 1.21.4",
-  "accent": 4278476282,
-  "preview": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/preview.png",
+  "id": "sky_09",
+  "color": "cyan",
+  "number": 1,
+  "accent": 4281715145,
+  "preview": "daristyles:textures/sky/sky_09/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/layer0.png",
-    "blend": "replace",
-    "rotate": false,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": null,
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/layer1.png",
-    "blend": "replace",
-    "rotate": false,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": null,
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/layer1.png",
-    "blend": "replace",
-    "rotate": false,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": null,
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/layer2.png",
-    "blend": "screen",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/layer3.png",
-    "blend": "add",
+    "texture": "daristyles:textures/sky/sky_09/layer0.png",
+    "blend": "multiply",
     "rotate": true,
     "speed": 1.0,
     "axis": [
@@ -681,8 +1290,8 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/layer3.png",
-    "blend": "add",
+    "texture": "daristyles:textures/sky/sky_09/layer1.png",
+    "blend": "replace",
     "rotate": true,
     "speed": 1.0,
     "axis": [
@@ -691,30 +1300,10 @@
      0.0
     ],
     "fade": [
-     22750,
-     23166,
-     23333,
-     83
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_swight_pack_v2_1_21_4/layer4.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
+     23500,
+     0,
+     11833,
+     12666
     ],
     "weather": [
      "clear"
@@ -723,13 +1312,83 @@
   ]
  },
  {
-  "id": "k_bxyzoom_5private",
-  "name": "bxyzoom 5Private",
-  "accent": 4283807692,
-  "preview": "daristyles:textures/sky/k_bxyzoom_5private/preview.png",
+  "id": "sky_10",
+  "color": "blue",
+  "number": 7,
+  "accent": 4280518619,
+  "preview": "daristyles:textures/sky/sky_10/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_bxyzoom_5private/layer0.png",
+    "texture": "daristyles:textures/sky/sky_10/layer0.png",
+    "blend": "multiply",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     12750,
+     12833,
+     13166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_10/layer1.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_11",
+  "color": "blue",
+  "number": 8,
+  "accent": 4280518619,
+  "preview": "daristyles:textures/sky/sky_11/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_11/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     12750,
+     12833,
+     13166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_11/layer0.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -749,7 +1408,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_bxyzoom_5private/layer1.png",
+    "texture": "daristyles:textures/sky/sky_11/layer1.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -771,13 +1430,152 @@
   ]
  },
  {
-  "id": "k_cotton_candy_1_21_4",
-  "name": "Cotton Candy 1.21.4",
-  "accent": 4278302461,
-  "preview": "daristyles:textures/sky/k_cotton_candy_1_21_4/preview.png",
+  "id": "sky_12",
+  "color": "blue",
+  "number": 9,
+  "accent": 4283585708,
+  "preview": "daristyles:textures/sky/sky_12/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_cotton_candy_1_21_4/layer0.png",
+    "texture": "daristyles:textures/sky/sky_12/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     12750,
+     12833,
+     13166
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_12/layer1.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_12/layer1.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23500,
+     0,
+     11500,
+     12333
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_12/layer2.png",
+    "blend": "add",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12000,
+     13000,
+     22416,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_13",
+  "color": "cyan",
+  "number": 2,
+  "accent": 4283807692,
+  "preview": "daristyles:textures/sky/sky_13/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_13/layer0.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     23000,
+     0,
+     11833,
+     12666
+    ],
+    "weather": [
+     "clear"
+    ]
+   },
+   {
+    "texture": "daristyles:textures/sky/sky_13/layer1.png",
+    "blend": "replace",
+    "rotate": true,
+    "speed": 1.0,
+    "axis": [
+     0.0,
+     -0.2,
+     0.0
+    ],
+    "fade": [
+     12500,
+     12750,
+     23166,
+     23416
+    ],
+    "weather": [
+     "clear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sky_14",
+  "color": "blue",
+  "number": 10,
+  "accent": 4278302461,
+  "preview": "daristyles:textures/sky/sky_14/preview.png",
+  "layers": [
+   {
+    "texture": "daristyles:textures/sky/sky_14/layer0.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -797,7 +1595,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_cotton_candy_1_21_4/layer1.png",
+    "texture": "daristyles:textures/sky/sky_14/layer1.png",
     "blend": "add",
     "rotate": false,
     "speed": 1.0,
@@ -817,7 +1615,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_cotton_candy_1_21_4/layer2.png",
+    "texture": "daristyles:textures/sky/sky_14/layer2.png",
     "blend": "add",
     "rotate": false,
     "speed": 1.0,
@@ -837,7 +1635,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_cotton_candy_1_21_4/layer3.png",
+    "texture": "daristyles:textures/sky/sky_14/layer3.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -857,7 +1655,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_cotton_candy_1_21_4/layer4.png",
+    "texture": "daristyles:textures/sky/sky_14/layer4.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -879,13 +1677,14 @@
   ]
  },
  {
-  "id": "k_dhitboxes_hacks_n_vaunta_pink",
-  "name": "dhitboxes hacks n vaunta pink",
+  "id": "sky_15",
+  "color": "gray",
+  "number": 1,
   "accent": 4290690750,
-  "preview": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/preview.png",
+  "preview": "daristyles:textures/sky/sky_15/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/layer0.png",
+    "texture": "daristyles:textures/sky/sky_15/layer0.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -905,7 +1704,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/layer0.png",
+    "texture": "daristyles:textures/sky/sky_15/layer0.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -925,7 +1724,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/layer1.png",
+    "texture": "daristyles:textures/sky/sky_15/layer1.png",
     "blend": "screen",
     "rotate": true,
     "speed": 1.0,
@@ -945,7 +1744,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/layer2.png",
+    "texture": "daristyles:textures/sky/sky_15/layer2.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -965,7 +1764,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/layer3.png",
+    "texture": "daristyles:textures/sky/sky_15/layer3.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -985,7 +1784,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/layer4.png",
+    "texture": "daristyles:textures/sky/sky_15/layer4.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -1005,7 +1804,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_dhitboxes_hacks_n_vaunta_pink/layer4.png",
+    "texture": "daristyles:textures/sky/sky_15/layer4.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -1027,749 +1826,14 @@
   ]
  },
  {
-  "id": "k_evantiisky_private_1",
-  "name": "EvantiiSky private 1",
-  "accent": 4280518619,
-  "preview": "daristyles:textures/sky/k_evantiisky_private_1/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_evantiisky_private_1/layer0.png",
-    "blend": "multiply",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12000,
-     12750,
-     12833,
-     13166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_evantiisky_private_1/layer1.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_kesu_main",
-  "name": "Kesu Main",
-  "accent": 4292323950,
-  "preview": "daristyles:textures/sky/k_kesu_main/preview.png",
-  "layers": [
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer0.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12000,
-     12750,
-     12833,
-     13166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer0.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     22750,
-     23166,
-     23333,
-     83
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer1.png",
-    "blend": "replace",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11500,
-     12333
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer2.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     11500,
-     14000,
-     21666,
-     166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer3.png",
-    "blend": "burn",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     13500,
-     13833,
-     22333,
-     22666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer4.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer5.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     11833,
-     12500,
-     12666,
-     13333
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer5.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     22666,
-     23000,
-     23499,
-     23833
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer6.png",
-    "blend": "add",
-    "rotate": false,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     22250,
-     0,
-     11500,
-     13250
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer7.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     0.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     18000,
-     18016,
-     18050,
-     18066
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer7.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     0.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     18000,
-     18016,
-     18050,
-     18066
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer8.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     -1.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     18166,
-     18183,
-     18216,
-     18233
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer7.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     0.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     18583,
-     18600,
-     18633,
-     18650
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer8.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     -1.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     13983,
-     14000,
-     14033,
-     14050
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer8.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     -1.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     15950,
-     15966,
-     16017,
-     16033
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer9.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     1.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     16950,
-     16966,
-     17017,
-     17033
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer9.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     1.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     14916,
-     14933,
-     14983,
-     15000
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer9.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     1.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     19900,
-     19916,
-     19967,
-     19983
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer7.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     0.0,
-     0.0,
-     -1.0
-    ],
-    "fade": [
-     21583,
-     21600,
-     21633,
-     21650
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer10.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     14583,
-     14600,
-     14633,
-     14650
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer10.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     16566,
-     16583,
-     16616,
-     16633
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer10.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     19566,
-     19583,
-     19616,
-     19633
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer11.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     -1.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     13916,
-     13933,
-     13983,
-     14000
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer11.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     -1.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     16750,
-     16766,
-     16817,
-     16833
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer11.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     -1.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     21750,
-     21766,
-     21817,
-     21833
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer12.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 200.0,
-    "axis": [
-     -1.0,
-     0.0,
-     0.0
-    ],
-    "fade": [
-     15616,
-     15633,
-     15683,
-     15700
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer0.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12000,
-     12750,
-     12833,
-     13166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer0.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     22750,
-     23166,
-     23333,
-     83
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer1.png",
-    "blend": "screen",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     23500,
-     0,
-     11833,
-     12666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer2.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     11500,
-     14000,
-     21666,
-     166
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer3.png",
-    "blend": "burn",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     13500,
-     13833,
-     22333,
-     22666
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer4.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     -0.2,
-     0.0
-    ],
-    "fade": [
-     12500,
-     12750,
-     23166,
-     23416
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer5.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     11833,
-     12500,
-     12666,
-     13333
-    ],
-    "weather": [
-     "clear"
-    ]
-   },
-   {
-    "texture": "daristyles:textures/sky/k_kesu_main/layer5.png",
-    "blend": "add",
-    "rotate": true,
-    "speed": 1.0,
-    "axis": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "fade": [
-     22666,
-     23000,
-     23499,
-     23833
-    ],
-    "weather": [
-     "clear"
-    ]
-   }
-  ]
- },
- {
-  "id": "k_testlila",
-  "name": "Testlila",
+  "id": "sky_16",
+  "color": "blue",
+  "number": 11,
   "accent": 4278190335,
-  "preview": "daristyles:textures/sky/k_testlila/preview.png",
+  "preview": "daristyles:textures/sky/sky_16/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_testlila/layer0.png",
+    "texture": "daristyles:textures/sky/sky_16/layer0.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -1789,7 +1853,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_testlila/layer1.png",
+    "texture": "daristyles:textures/sky/sky_16/layer1.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -1809,7 +1873,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_testlila/layer2.png",
+    "texture": "daristyles:textures/sky/sky_16/layer2.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -1829,7 +1893,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_testlila/layer2.png",
+    "texture": "daristyles:textures/sky/sky_16/layer2.png",
     "blend": "add",
     "rotate": true,
     "speed": 1.0,
@@ -1851,13 +1915,14 @@
   ]
  },
  {
-  "id": "k_t4mpz_prv",
-  "name": "T4mpz.prv",
+  "id": "sky_17",
+  "color": "blue",
+  "number": 12,
   "accent": 4279671784,
-  "preview": "daristyles:textures/sky/k_t4mpz_prv/preview.png",
+  "preview": "daristyles:textures/sky/sky_17/preview.png",
   "layers": [
    {
-    "texture": "daristyles:textures/sky/k_t4mpz_prv/layer0.png",
+    "texture": "daristyles:textures/sky/sky_17/layer0.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -1879,7 +1944,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_t4mpz_prv/layer0.png",
+    "texture": "daristyles:textures/sky/sky_17/layer0.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,
@@ -1901,7 +1966,7 @@
     ]
    },
    {
-    "texture": "daristyles:textures/sky/k_t4mpz_prv/layer0.png",
+    "texture": "daristyles:textures/sky/sky_17/layer0.png",
     "blend": "replace",
     "rotate": true,
     "speed": 1.0,

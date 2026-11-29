@@ -52,6 +52,20 @@ public final class DariConfig {
 	/** Gewählte Pack-Styles je Kategorie ("totem" → ID aus PackStyles). Fehlt ein Eintrag = Vanilla. */
 	public Map<String, String> styles = new HashMap<>();
 
+	// ---------- Mixer ----------
+
+	/** Werkzeuge pro Material: "sword/diamond" → Style-ID. Fehlt ein Eintrag, gilt der Style der Kategorie. */
+	public Map<String, String> toolMix = new HashMap<>();
+
+	/** Hotbar aus Teilen: "hotbar_selection" → Style-ID. Fehlt ein Eintrag, gilt der Hotbar-Style. */
+	public Map<String, String> hotbarMix = new HashMap<>();
+
+	/** Kristall aus Teilen ("glass", "core", "base" → Kristall-Style-ID). Aktiv, wenn crystalStyle = "mix". */
+	public Map<String, String> crystalMix = new HashMap<>();
+
+	/** Eigene Farbe je Kategorie ("crystal", "totem", ...) als RGB, wird über die Textur gelegt. */
+	public Map<String, Integer> tints = new HashMap<>();
+
 	/** Alte Einzelfelder aus Version 0.1 – werden beim Laden in {@link #styles} übernommen. */
 	public String totemStyle, swordStyle, anchorStyle;
 
@@ -120,6 +134,10 @@ public final class DariConfig {
 		}
 		if (skyStyle == null) skyStyle = "vanilla";
 		if (styles == null) styles = new HashMap<>();
+		if (toolMix == null) toolMix = new HashMap<>();
+		if (hotbarMix == null) hotbarMix = new HashMap<>();
+		if (crystalMix == null) crystalMix = new HashMap<>();
+		if (tints == null) tints = new HashMap<>();
 		migrate("totem", totemStyle);
 		migrate("sword", swordStyle);
 		migrate("anchor", anchorStyle);

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "daristyles:block/cobweb/c_kesu_default_mashup_converted",
-    "particle": "daristyles:block/cobweb/c_kesu_default_mashup_converted"
-  }
-}

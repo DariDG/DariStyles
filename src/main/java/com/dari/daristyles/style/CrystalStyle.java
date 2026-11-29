@@ -21,11 +21,14 @@ public record CrystalStyle(String id, @Nullable Identifier texture, int accent) 
 
 	/** Anzeigename aus der Sprachdatei, Schlüssel {@code style.daristyles.crystal.<id>}. */
 	public Component displayName() {
-		return Component.translatable("style.daristyles.crystal." + id);
+		PackStyle pack = StyleRouter.find("crystal", id); // automatisch importierter Kristall → Farbname
+		return pack != null ? pack.displayName() : Component.translatable("style.daristyles.crystal." + id);
 	}
 
 	/** Kurzbeschreibung aus der Sprachdatei, Schlüssel {@code style.daristyles.crystal.<id>.desc}. */
 	public Component description() {
-		return Component.translatable("style.daristyles.crystal." + id + ".desc");
+		return StyleRouter.find("crystal", id) != null
+				? Component.translatable("gui.daristyles.desc.crystal")
+				: Component.translatable("style.daristyles.crystal." + id + ".desc");
 	}
 }

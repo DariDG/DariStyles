@@ -31,14 +31,27 @@ MATS = ['wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite']
 ALIAS = {'wood': 'wooden', 'gold': 'golden'}
 ANCHOR_TEX = ['side0', 'side1', 'side2', 'side3', 'side4', 'top', 'top_off', 'bottom']
 HOTBAR_PARTS = ['hotbar', 'hotbar_selection', 'hotbar_offhand_left', 'hotbar_offhand_right']
-SINGLE = {'totem': 'totem_of_undying', 'pearl': 'ender_pearl', 'wind_charge': 'wind_charge'}
+SINGLE = {'totem': 'totem_of_undying', 'pearl': 'ender_pearl', 'wind_charge': 'wind_charge', 'gap': 'golden_apple', 'mace': 'mace'}
 TOOLS = {'sword': 'sword', 'axe': 'axe', 'pickaxe': 'pickaxe'}
-PREFIX = {'totem': 't', 'pearl': 'p', 'wind_charge': 'w', 'sword': 's', 'axe': 'x', 'pickaxe': 'k',
-          'anchor': 'a', 'cobweb': 'c', 'inventory': 'i', 'hotbar': 'h'}
+PREFIX = {'totem': 't', 'pearl': 'p', 'wind_charge': 'w', 'gap': 'g', 'mace': 'm', 'elytra': 'e', 'armor': 'r', 'crystal': 'y', 'sword': 's', 'axe': 'x', 'pickaxe': 'k',
+          'anchor': 'a', 'cobweb': 'c', 'obsidian': 'o', 'shield': 'd', 'inventory': 'i', 'hotbar': 'h'}
 
 
 def sha(p):
     return hashlib.sha1(Path(p).read_bytes()).hexdigest()
+
+
+BLOCKED = set()
+_bl = MOD / 'tools' / 'import_blocklist.txt'
+if _bl.exists():
+    for line in _bl.read_text(encoding='utf-8').splitlines():
+        parts = line.split('#')[0].split()
+        if len(parts) == 2:
+            BLOCKED.add((parts[0], parts[1]))
+
+
+def blocked(cat, img):
+    return (cat, hashlib.sha1(img.tobytes()).hexdigest()) in BLOCKED
 
 
 VANILLA = set()
@@ -55,6 +68,22 @@ def clean_name(d):
     name = re.sub(r'^FrozenMod Bundled Packs ', '', name)
     name = name.replace('T rkis', 'Türkis').replace('Christmasr', 'Christmas').replace(' zip ', ' ')
     return re.sub(r'\s+', ' ', name)[:40] or 'Pack'
+
+
+def color_key(argb):
+    """Farbname (Sprachschlüssel) aus der Akzentfarbe – statt des Pack-Namens."""
+    r, g, b = (argb >> 16) & 255, (argb >> 8) & 255, argb & 255
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if s < 0.15:
+        return 'white' if l > 0.8 else 'black' if l < 0.2 else 'gray'
+    deg = h * 360
+    if 15 <= deg < 45 and l < 0.45:
+        return 'brown'
+    for limit, key in ((15, 'red'), (45, 'orange'), (70, 'yellow'), (100, 'lime'), (160, 'green'),
+                       (195, 'cyan'), (250, 'blue'), (285, 'purple'), (320, 'magenta'), (345, 'pink'), (361, 'red')):
+        if deg < limit:
+            return key
+    return 'red'
 
 
 def slug(s):
@@ -126,7 +155,7 @@ def save_preview(cat, sid, img):
 
 
 # ---------------------------------------------------------------- aufräumen
-for sub in ['textures/item', 'textures/block', 'textures/gui', 'textures/preview', 'items', 'models']:
+for sub in ['textures/item', 'textures/block', 'textures/gui', 'textures/preview', 'textures/entity/shield', 'textures/entity/elytra', 'textures/entity/armor', 'textures/entity/crystal/pack', 'items', 'models']:
     shutil.rmtree(A / sub, ignore_errors=True)
 
 packs = []
@@ -137,21 +166,31 @@ packs.sort(key=lambda d: d.name.lower())
 styles = {c: [] for c in PREFIX}
 credits = []
 used = set()
+
+# Bereits vorhandene (von Hand gepflegte) Kristall-Texturen – neue Pack-Kristalle, die gleich aussehen, überspringen
+CRYSTAL_KNOWN = set()
+for _p in (A / 'textures/entity/crystal').glob('*.png'):
+    _i = load(_p)
+    if _i is not None:
+        CRYSTAL_KNOWN.add(hashlib.sha1(_i.tobytes()).hexdigest())
 seen = {c: set() for c in PREFIX}
 
 
 def new_id(cat, name):
-    base = f'{PREFIX[cat]}_{slug(name)}'
-    sid, n = base, 2
-    while sid in used:
-        sid = f'{base}_{n}'; n += 1
+    """Neutrale ID ohne Pack-Namen, z. B. "totem_07"."""
+    sid = f'{cat}_{len([s for s in used if s.startswith(cat + "_")]) + 1:02d}'
     used.add(sid)
     return sid
 
 
+color_counts = {}
+
+
 def add(cat, name, sid, acc, fr, extra, preview_img):
     pw, ph = save_preview(cat, sid, preview_img)
-    styles[cat].append((sid, name, acc, fr, extra, pw, ph))
+    ck = color_key(acc)
+    color_counts[(cat, ck)] = color_counts.get((cat, ck), 0) + 1
+    styles[cat].append((sid, ck, color_counts[(cat, ck)], acc, fr, extra, pw, ph))
     credits.append(f'{cat}/{sid}  <-  {name}' + (f'  ({extra})' if extra and cat in TOOLS else ''))
 
 
@@ -174,7 +213,8 @@ for d in packs:
         seen[cat].add(key)
         sid = new_id(cat, name)
         save_tex(img, p, A / f'textures/item/{cat}/{sid}.png')
-        write_json(A / f'models/item/{cat}/{sid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'daristyles:item/{cat}/{sid}'}})
+        parent = 'minecraft:item/handheld_mace' if cat == 'mace' else 'minecraft:item/generated'
+        write_json(A / f'models/item/{cat}/{sid}.json', {'parent': parent, 'textures': {'layer0': f'daristyles:item/{cat}/{sid}'}})
         write_json(A / f'items/{cat}/{sid}.json', {'model': {'type': 'minecraft:model', 'model': f'daristyles:item/{cat}/{sid}'}})
         add(cat, name, sid, accent(img), frames(img), '', img)
 
@@ -247,11 +287,142 @@ for d in packs:
                 write_json(A / f'items/cobweb/{sid}.json', {'model': {'type': 'minecraft:model', 'model': f'daristyles:item/cobweb/{sid}'}})
                 add('cobweb', name, sid, accent(img), frames(img), '', img)
 
+        # ---- Obsidian (ganzer Block, alle Seiten gleich)
+        f = block / 'obsidian.png'
+        if f.exists() and sha(f) not in VANILLA:
+            img = load(f)
+            if img is not None and valid_square(img) and sha(f) not in seen['obsidian'] and not blocked('obsidian', img):
+                seen['obsidian'].add(sha(f))
+                sid = new_id('obsidian', name)
+                save_tex(img, f, A / f'textures/block/obsidian/{sid}.png')
+                write_json(A / f'models/block/obsidian/{sid}.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'daristyles:block/obsidian/{sid}'}})
+                write_json(A / f'items/obsidian/{sid}.json', {'model': {'type': 'minecraft:model', 'model': f'daristyles:block/obsidian/{sid}'}})
+                add('obsidian', name, sid, accent(img), frames(img), '', img)
+
+    # ---- Kristall (nur neue, die es noch nicht als eigenen Style gibt)
+    f = d / 'textures/entity/end_crystal/end_crystal.png'
+    if f.exists() and sha(f) not in VANILLA:
+        img = load(f)
+        if img is not None and img.width == img.height * 2 and img.width >= 64                 and hashlib.sha1(img.tobytes()).hexdigest() not in CRYSTAL_KNOWN and sha(f) not in seen['crystal']                 and not blocked('crystal', img):
+            seen['crystal'].add(sha(f))
+            sid = new_id('crystal', name)
+            dst = A / f'textures/entity/crystal/pack/{sid}.png'
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            img.save(dst)
+            s = img.width / 64
+            core = img.crop((int(40 * s), int(8 * s), int(48 * s), int(16 * s))).resize((32, 32), Image.NEAREST)
+            add('crystal', name, sid, accent(core), 1, '', core)
+
+    # ---- Rüstung: Item-Bilder + getragene Texturen (neu: equipment/humanoid[_leggings], alt: models/armor/*_layer_N)
+    ARMOR_MATS = {'chainmail': 'chainmail', 'iron': 'iron', 'golden': 'gold', 'gold': 'gold', 'diamond': 'diamond', 'netherite': 'netherite', 'copper': 'copper'}
+    found_items, found_worn = {}, {}
+    if item.exists():
+        for f in item.glob('*.png'):
+            m = re.match(r'^(chainmail|iron|golden|gold|diamond|netherite|copper)_(helmet|chestplate|leggings|boots)$', f.stem)
+            if m and sha(f) not in VANILLA:
+                img = load(f)
+                if img is not None and valid_square(img):
+                    mat = 'golden' if m.group(1) == 'gold' else m.group(1)
+                    found_items[f'{mat}_{m.group(2)}'] = (f, img)
+    eq = d / 'textures/entity/equipment'
+    old_armor = d / 'textures/models/armor'
+    for mat in ('chainmail', 'iron', 'gold', 'diamond', 'netherite', 'copper'):
+        for layer, new_dir, old_n in (('humanoid', 'humanoid', 1), ('leggings', 'humanoid_leggings', 2)):
+            f = eq / new_dir / f'{mat}.png'
+            if not f.exists():
+                f = old_armor / f'{mat}_layer_{old_n}.png'
+            if f.exists() and sha(f) not in VANILLA:
+                img = load(f)
+                if img is not None and img.width == img.height * 2 and img.width >= 64:
+                    found_worn[f'{mat}_{layer}'] = (f, img)
+    if found_items or found_worn:
+        key = tuple(sorted((k, sha(f)) for k, (f, _) in {**found_items, **found_worn}.items()))
+        first = (found_items or found_worn)[next(iter(found_items or found_worn))][1]
+        if key not in seen['armor'] and not blocked('armor', first):
+            seen['armor'].add(key)
+            sid = new_id('armor', name)
+            for part, (f, img) in found_items.items():
+                save_tex(img, f, A / f'textures/item/armor/{sid}/{part}.png')
+                write_json(A / f'models/item/armor/{sid}/{part}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'daristyles:item/armor/{sid}/{part}'}})
+                write_json(A / f'items/armor/{sid}/{part}.json', {'model': {'type': 'minecraft:model', 'model': f'daristyles:item/armor/{sid}/{part}'}})
+            for part, (f, img) in found_worn.items():
+                dst = A / f'textures/entity/armor/{sid}/{part}.png'
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                img.save(dst)
+            # Vorschau: bis zu 4 Rüstungsteile im 2x2-Raster (bevorzugt Diamant/Netherit)
+            order = sorted(found_items, key=lambda p: (0 if p.startswith('diamond') else 1 if p.startswith('netherite') else 2, p))
+            pieces = [found_items[p][1].crop((0, 0, found_items[p][1].width, found_items[p][1].width)).resize((16, 16), Image.NEAREST) for p in order[:4]]
+            if pieces:
+                prev = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+                for i, pc in enumerate(pieces):
+                    prev.alpha_composite(pc, ((i % 2) * 16, (i // 2) * 16))
+            else:
+                w = first
+                s = w.width / 64
+                prev = w.crop((int(16 * s), int(16 * s), int(40 * s), int(32 * s))).resize((48, 32), Image.NEAREST)  # Brustteil
+            add('armor', name, sid, accent(prev), 1, ','.join(sorted(found_items) + sorted(found_worn)), prev)
+
+    # ---- Elytra: Rücken-Textur (Pflicht) + Item-Bild (optional, auch "kaputt")
+    ent = d / 'textures/entity'
+    f = ent / 'equipment/wings/elytra.png'
+    if not f.exists():
+        f = ent / 'elytra.png'  # alter Pfad (bis 1.21.1)
+    if f.exists() and sha(f) not in VANILLA:
+        img = load(f)
+        if img is not None and img.width == img.height * 2 and img.width >= 64 and sha(f) not in seen['elytra']                 and not blocked('elytra', img):
+            seen['elytra'].add(sha(f))
+            sid = new_id('elytra', name)
+            dst = A / f'textures/entity/elytra/{sid}.png'
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            img.save(dst)
+            parts = 'wings'
+            fi = item / 'elytra.png'
+            ii = load(fi) if fi.exists() and sha(fi) not in VANILLA else None
+            if ii is not None and valid_square(ii):
+                save_tex(ii, fi, A / f'textures/item/elytra/{sid}.png')
+                fb = item / 'elytra_broken.png'
+                if not fb.exists():
+                    fb = item / 'broken_elytra.png'  # alter Dateiname
+                ib = load(fb) if fb.exists() else None
+                broken = f'daristyles:item/elytra/{sid}_broken' if ib is not None and valid_square(ib) else 'minecraft:item/elytra_broken'
+                if ib is not None and valid_square(ib):
+                    save_tex(ib, fb, A / f'textures/item/elytra/{sid}_broken.png')
+                write_json(A / f'models/item/elytra/{sid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'daristyles:item/elytra/{sid}'}})
+                write_json(A / f'models/item/elytra/{sid}_broken.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': broken}})
+                write_json(A / f'items/elytra/{sid}.json', {'model': {'type': 'minecraft:condition', 'property': 'minecraft:broken',
+                    'on_false': {'type': 'minecraft:model', 'model': f'daristyles:item/elytra/{sid}'},
+                    'on_true': {'type': 'minecraft:model', 'model': f'daristyles:item/elytra/{sid}_broken'}}})
+                parts += ',item'
+            s = img.width / 64
+            wing = img.crop((int(22 * s), 0, int(46 * s), int(22 * s))).resize((48, 44), Image.NEAREST)  # rechter Flügel (Vorderseite)
+            add('elytra', name, sid, accent(wing), 1, parts, wing)
+
+    # ---- Schild (Entity-Textur 64x64; "nopattern" = mit Logo, "base" = Grundplatte für Banner-Muster)
+    f = ent / 'shield_base_nopattern.png'
+    if f.exists() and sha(f) not in VANILLA:
+        img = load(f)
+        if img is not None and img.width == img.height and img.width >= 64 and sha(f) not in seen['shield']                 and not blocked('shield', img):
+            seen['shield'].add(sha(f))
+            sid = new_id('shield', name)
+            # im Schild-Atlas landet alles unter entity/shield/ (gilt für alle Namespaces)
+            (A / 'textures/entity/shield').mkdir(parents=True, exist_ok=True)
+            img.save(A / f'textures/entity/shield/dari_{sid}_nopattern.png')
+            parts = 'nopattern'
+            fb = ent / 'shield_base.png'
+            if fb.exists() and sha(fb) not in VANILLA:
+                ib = load(fb)
+                if ib is not None and ib.size == img.size:
+                    ib.save(A / f'textures/entity/shield/dari_{sid}_base.png')
+                    parts += ',base'
+            s = img.width / 64
+            front = img.crop((int(1 * s), int(1 * s), int(13 * s), int(23 * s))).resize((48, 88), Image.NEAREST)
+            add('shield', name, sid, accent(front), 1, parts, front)
+
     # ---- Inventar
     f = d / 'textures/gui/container/inventory.png'
     if f.exists() and sha(f) not in VANILLA:
         img = load(f)
-        if img is not None and img.width == img.height and img.width >= 256 and sha(f) not in seen['inventory']:
+        if img is not None and img.width == img.height and img.width >= 256 and sha(f) not in seen['inventory']                 and not blocked('inventory', img):
             seen['inventory'].add(sha(f))
             sid = new_id('inventory', name)
             dst = A / f'textures/gui/inventory/{sid}.png'
@@ -306,8 +477,8 @@ def jstr(s):
 
 blocks = []
 for cat, items in styles.items():
-    body = ',\n'.join(f'\t\t\t\tnew PackStyle({jstr(cat)}, {jstr(i)}, {jstr(n)}, 0x{a:08X}, {f}, {jstr(x)}, {pw}, {ph})'
-                      for i, n, a, f, x, pw, ph in items)
+    body = ',\n'.join(f'\t\t\t\tnew PackStyle({jstr(cat)}, {jstr(i)}, {jstr(ck)}, {num}, 0x{a:08X}, {f}, {jstr(x)}, {pw}, {ph})'
+                      for i, ck, num, a, f, x, pw, ph in items)
     blocks.append(f'\t\tmap.put({jstr(cat)}, List.of(\n{body}\n\t\t));' if items else f'\t\tmap.put({jstr(cat)}, List.of());')
 
 java = '''package com.dari.daristyles.style;
@@ -341,13 +512,12 @@ public final class PackStyles {
 '''
 (MOD / 'src/main/java/com/dari/daristyles/style/PackStyles.java').write_text(java, encoding='utf-8')
 
-cred = A / 'CREDITS.txt'
-text = cred.read_text(encoding='utf-8')
-text = re.split(r'\n=== (Totems / Schwerter / Anker|Items, Blöcke & GUI) ===', text)[0].rstrip('\n')
+# Herkunft nur lokal festhalten – nicht in der Mod-Jar und (per .gitignore) nicht auf GitHub.
+local = MOD / 'tools' / 'pack_credits.local.txt'
 sky = ''
-if '\n=== Himmel ===' in cred.read_text(encoding='utf-8'):
-    sky = '\n=== Himmel ===' + cred.read_text(encoding='utf-8').split('\n=== Himmel ===')[1]
-    text = text.split('\n=== Himmel ===')[0].rstrip('\n')
-text += '\n\n=== Items, Blöcke & GUI ===\n' + '\n'.join(credits) + '\n' + sky
-cred.write_text(text, encoding='utf-8')
+if local.exists() and '\n=== Himmel ===' in local.read_text(encoding='utf-8'):
+    sky = '\n=== Himmel ===' + local.read_text(encoding='utf-8').split('\n=== Himmel ===')[1]
+local.write_text('DariStyles – Herkunft der Pack-Styles (nur lokal, wird nicht veröffentlicht)\n\n'
+                 + '\n'.join(credits) + '\n' + sky, encoding='utf-8')
+(A / 'CREDITS.txt').unlink(missing_ok=True)
 print(' '.join(f'{c}={len(v)}' for c, v in styles.items()))

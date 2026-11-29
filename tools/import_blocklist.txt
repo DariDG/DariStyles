@@ -1,0 +1,6 @@
+# Styles, die beim Import übersprungen werden (Kategorie + SHA-1 der Bildpixel)
+inventory 15193291d5aa7b30fa845bc1f314fe4760945430  # zeigt Namen der Pack-Ersteller
+inventory 1f2c684708a20296fec5755751445a3d601d0f64  # zeigt Namen der Pack-Ersteller
+inventory 1f2c684708a20296fec5755751445a3d601d0f64  # zeigt Namen der Pack-Ersteller
+inventory c3630bb4663023838b9c1f4f25904dd491a8358e  # zeigt Namen der Pack-Ersteller
+inventory ca2134853ade8197558af5bd19a629208824b7a1  # zeigt Namen der Pack-Ersteller

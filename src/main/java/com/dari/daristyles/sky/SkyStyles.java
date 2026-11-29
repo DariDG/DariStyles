@@ -27,14 +27,14 @@ import java.util.Locale;
  */
 public final class SkyStyles {
 
-	/** Ein kompletter Himmel aus mehreren Ebenen. */
-	public record SkyStyle(String id, String name, int accent, Identifier preview, List<SkyLayer> layers) {
+	/** Ein kompletter Himmel. Name = Farbe + Nummer (der Name des Quell-Packs wird nicht angezeigt). */
+	public record SkyStyle(String id, String color, int number, int accent, Identifier preview, List<SkyLayer> layers) {
 		public Component displayName() {
-			return Component.literal(name);
+			return Component.translatable("gui.daristyles.color." + color).append(" " + number);
 		}
 
 		public Component description() {
-			return Component.translatable("gui.daristyles.from_pack", name);
+			return Component.translatable("gui.daristyles.desc.layers", layers.size());
 		}
 	}
 
@@ -78,7 +78,8 @@ public final class SkyStyles {
 				}
 				result.add(new SkyStyle(
 						o.get("id").getAsString(),
-						o.get("name").getAsString(),
+						o.get("color").getAsString(),
+						o.get("number").getAsInt(),
 						(int) o.get("accent").getAsLong(),
 						Identifier.parse(o.get("preview").getAsString()),
 						List.copyOf(layers)));

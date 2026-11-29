@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "daristyles:block/anchor/a_xmasredpack/bottom",
-    "side": "daristyles:block/anchor/a_xmasredpack/side3",
-    "top": "daristyles:block/anchor/a_xmasredpack/top"
-  }
-}

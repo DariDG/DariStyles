@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "daristyles:block/anchor/a_koray_blue_2/bottom",
-    "side": "daristyles:block/anchor/a_koray_blue_2/side0",
-    "top": "daristyles:block/anchor/a_koray_blue_2/top_off"
-  }
-}
