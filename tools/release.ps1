@@ -1,4 +1,4 @@
-# DariStyles – Release vorbereiten
+﻿# DariStyles – Release vorbereiten
 #
 # Aufruf im Projektordner (PowerShell):
 #     .\tools\release.ps1
