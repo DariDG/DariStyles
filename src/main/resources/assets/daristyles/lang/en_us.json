@@ -175,5 +175,6 @@
 	"gui.daristyles.preset.save.desc": "Enter a name bottom right (optional)",
 	"gui.daristyles.preset.desc": "%s changes",
 	"gui.daristyles.preset.name": "Preset name",
-	"gui.daristyles.preset.help": "A preset remembers all chosen styles, the mixer and your colors. Left click = apply, right click = delete."
+	"gui.daristyles.preset.help": "A preset remembers all chosen styles, the mixer and your colors. Left click = apply, right click = delete.",
+	"gui.daristyles.mixer.custom": "Custom style"
 }

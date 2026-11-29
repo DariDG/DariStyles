@@ -124,7 +124,10 @@ public class StylesScreen extends Screen {
 	private static final int TAB_GAP = 2;
 	private static final int TITLE_H = 14;
 	private static final int PAD = 8;
-	private static final int PREVIEW_W = 150;
+	private static final int PREVIEW_W = 180;
+	/** Symbol-Raster: Kachelgröße (Bild 32 px = 16er-Texturen scharf in doppelter Größe). */
+	private static final int ICON_CELL = 40;
+	private static final int ICON_GAP = 4;
 	private static final int TILE_H = 32;
 	private static final int TILE_GAP = 4;
 
@@ -302,7 +305,7 @@ public class StylesScreen extends Screen {
 		int toggleY = bottom - 12;
 		int spinY = toggleY - 26;
 		int sizeY = spinY - 24;
-		infoY = sizeY - 30;
+		infoY = sizeY - 14;
 		prevY = contentY;
 		prevH = Math.max(40, infoY - 4 - prevY);
 
@@ -353,12 +356,33 @@ public class StylesScreen extends Screen {
 		return null;
 	}
 
+	/** Symbol-Modus: Kacheln zeigen nur das Vorschaubild, keine Namen. Presets bleiben Text (eigene Namen). */
+	private boolean iconMode() {
+		return category.kind != Kind.PRESETS;
+	}
+
+	private int cols() {
+		return iconMode() ? Math.max(1, (gridW - 6 + ICON_GAP) / (ICON_CELL + ICON_GAP)) : columns;
+	}
+
+	private int cellW() {
+		return iconMode() ? ICON_CELL : tileW();
+	}
+
+	private int cellH() {
+		return iconMode() ? ICON_CELL : TILE_H;
+	}
+
+	private int gap() {
+		return iconMode() ? ICON_GAP : TILE_GAP;
+	}
+
 	private int rows() {
-		return (entries.size() + columns - 1) / columns;
+		return (entries.size() + cols() - 1) / cols();
 	}
 
 	private int contentHeight() {
-		return rows() * (TILE_H + TILE_GAP) - TILE_GAP;
+		return rows() * (cellH() + gap()) - gap();
 	}
 
 	private void clampScroll() {
@@ -374,16 +398,16 @@ public class StylesScreen extends Screen {
 		if (category.kind == Kind.MIXER || !DariUi.inside(mx, my, gridX, gridY, gridW, gridH)) {
 			return -1;
 		}
-		int tw = tileW();
-		int col = (int) ((mx - gridX) / (tw + TILE_GAP));
-		int row = (int) ((my - gridY + scroll) / (TILE_H + TILE_GAP));
-		if (col >= columns) {
+		int cw = cellW(), ch = cellH(), gp = gap();
+		int col = (int) ((mx - gridX) / (cw + gp));
+		int row = (int) ((my - gridY + scroll) / (ch + gp));
+		if (col >= cols()) {
 			return -1;
 		}
-		if ((mx - gridX) - col * (tw + TILE_GAP) > tw || (my - gridY + scroll) - row * (TILE_H + TILE_GAP) > TILE_H) {
+		if ((mx - gridX) - col * (cw + gp) > cw || (my - gridY + scroll) - row * (ch + gp) > ch) {
 			return -1; // Lücke zwischen zwei Kacheln
 		}
-		int index = row * columns + col;
+		int index = row * cols() + col;
 		return index < entries.size() ? index : -1;
 	}
 
@@ -493,7 +517,10 @@ public class StylesScreen extends Screen {
 		int tw = tileW();
 
 		g.enableScissor(gridX, gridY, gridX + gridW, gridY + gridH);
-		for (int i = 0; i < entries.size(); i++) {
+		if (iconMode()) {
+			renderIconGrid(g, hovered, selectedId);
+		}
+		for (int i = 0; i < entries.size() && !iconMode(); i++) {
 			StyleEntry e = entries.get(i);
 			int x = gridX + (i % columns) * (tw + TILE_GAP);
 			int y = gridY + (i / columns) * (TILE_H + TILE_GAP) - (int) scroll;
@@ -531,14 +558,39 @@ public class StylesScreen extends Screen {
 		}
 	}
 
+	/** Kacheln nur mit Vorschaubild – ausgewählt = farbiger Rahmen + Punkt, Maus darüber = heller. */
+	private void renderIconGrid(GuiGraphics g, int hovered, String selectedId) {
+		int n = cols();
+		for (int i = 0; i < entries.size(); i++) {
+			StyleEntry e = entries.get(i);
+			int x = gridX + (i % n) * (ICON_CELL + ICON_GAP);
+			int y = gridY + (i / n) * (ICON_CELL + ICON_GAP) - (int) scroll;
+			if (y + ICON_CELL < gridY || y > gridY + gridH) {
+				continue;
+			}
+			boolean selected = e.id().equals(selectedId);
+			boolean hover = i == hovered;
+			int bg = hover ? DariUi.PANEL_HOVER : DariUi.PANEL_LIGHT;
+			DariUi.roundRect(g, x, y, ICON_CELL, ICON_CELL, bg, selected ? e.accent() : hover ? DariUi.lerpColor(DariUi.BORDER, e.accent(), 0.5F) : 0);
+			if (selected || hover) {
+				g.fillGradient(x + 2, y + ICON_CELL / 2, x + ICON_CELL - 2, y + ICON_CELL - 2,
+						DariUi.withAlpha(e.accent(), 0), DariUi.withAlpha(e.accent(), selected ? 0x50 : 0x30));
+			}
+			drawFit(g, e.icon(), x + 4, y + 4, ICON_CELL - 8, ICON_CELL - 8);
+			if (selected) {
+				DariUi.roundRect(g, x + ICON_CELL - 8, y + 3, 5, 5, e.accent(), 0);
+			}
+		}
+	}
+
 	/**
 	 * @param shown     der gezeigte Style (überfahrene Kachel oder gewählter)
 	 * @param isHovered true = die Maus zeigt gerade auf einen anderen als den gewählten Style
 	 */
 	private void renderPreviewColumn(GuiGraphics g, @Nullable StyleEntry shown, boolean isHovered) {
 		boolean crystals = category.kind == Kind.CRYSTAL;
-		int boxH = crystals ? prevH : (py + ph - PAD - 34) - prevY;
-		int textY = crystals ? infoY : prevY + boxH + 6;
+		int boxH = crystals ? prevH : (py + ph - PAD - 14) - prevY;
+		int textY = crystals ? infoY : prevY + boxH + 4;
 		int x0 = prevX + 2, y0 = prevY + 2, x1 = prevX + PREVIEW_W - 2, y1 = prevY + boxH - 2;
 		float age = (Util.getMillis() - openedAt) / 50.0F;
 		String overrideId = isHovered && shown != null ? shown.id() : null;
@@ -591,15 +643,12 @@ public class StylesScreen extends Screen {
 			}
 		}
 
+		// Keine Namen – nur eine kurze Info (z. B. enthaltene Materialien, "Animiert"); bei Presets der eigene Name
 		if (shown != null) {
-			g.drawString(font, shown.name(), prevX + 6, textY, DariUi.TEXT, false);
-			if (isHovered) {
-				Component tag = Component.translatable("gui.daristyles.preview_tag");
-				g.drawString(font, tag, prevX + PREVIEW_W - 6 - font.width(tag), textY, DariUi.withAlpha(accent, 0xFF), false);
-			}
-			List<FormattedCharSequence> lines = font.split(shown.description(), PREVIEW_W - 12);
-			for (int i = 0; i < Math.min(2, lines.size()); i++) {
-				g.drawString(font, lines.get(i), prevX + 6, textY + 11 + i * 9, DariUi.TEXT_MUTED, false);
+			Component info = category.kind == Kind.PRESETS ? shown.name() : shown.description();
+			List<FormattedCharSequence> lines = font.split(info, PREVIEW_W - 12);
+			if (!lines.isEmpty()) {
+				g.drawString(font, lines.get(0), prevX + 6, textY, DariUi.TEXT_MUTED, false);
 			}
 		}
 	}

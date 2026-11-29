@@ -52,7 +52,7 @@ final class MixerPanel {
 	private static final String[] COLOR_TARGETS = {"crystal", "totem", "pearl", "wind_charge", "gap", "sword", "axe", "pickaxe", "mace", "cobweb"};
 	private static final String STANDARD = "standard";
 
-	private static final int TILE_H = 28, GAP = 4, CHIP_H = 16;
+	private static final int TILE_H = 28, GAP = 4, CHIP_H = 16, ICON_CELL = 40;
 
 	private final IntSupplier accent;
 	private final CrystalPreview crystalPreview = new CrystalPreview();
@@ -120,12 +120,21 @@ final class MixerPanel {
 		return gy + gh - contentY();
 	}
 
+	/** Auswahl-Liste eines Platzes: nur Vorschaubilder, keine Namen. */
+	private boolean iconMode() {
+		return slot != null;
+	}
+
 	private int columns() {
-		return gw >= 280 ? 2 : 1;
+		return iconMode() ? Math.max(1, (gw - 6 + GAP) / (ICON_CELL + GAP)) : gw >= 280 ? 2 : 1;
 	}
 
 	private int tileW() {
-		return (gw - 6 - (columns() - 1) * GAP) / columns();
+		return iconMode() ? ICON_CELL : (gw - 6 - (columns() - 1) * GAP) / columns();
+	}
+
+	private int tileH() {
+		return iconMode() ? ICON_CELL : TILE_H;
 	}
 
 	// ------------------------------------------------------------------ Kacheln je Abschnitt
@@ -163,7 +172,8 @@ final class MixerPanel {
 							active ? 0xFF4ADE80 : DariUi.TEXT_DISABLED, crystalIcon(CrystalMix.part("core"), "core")));
 					for (String part : CrystalMix.PARTS) {
 						CrystalStyle s = CrystalStyles.byId(CrystalMix.part(part));
-						list.add(new Tile(part, Component.translatable("gui.daristyles.mixer.part." + part), s.displayName(), s.accent(), crystalIcon(s.id(), part)));
+						list.add(new Tile(part, Component.translatable("gui.daristyles.mixer.part." + part),
+								Component.translatable("vanilla".equals(s.id()) ? "gui.daristyles.vanilla" : "gui.daristyles.mixer.custom"), s.accent(), crystalIcon(s.id(), part)));
 					}
 				} else {
 					for (CrystalStyle s : CrystalStyles.ALL) {
@@ -216,13 +226,13 @@ final class MixerPanel {
 		return Component.translatable("gui.daristyles.material." + mat).append(" ").append(Component.translatable("gui.daristyles.tool." + tool));
 	}
 
-	/** Anzeige der Mixer-Auswahl eines Platzes: "Standard", "Vanilla" oder Style-Name. */
+	/** Anzeige der Mixer-Auswahl eines Platzes: "Standard", "Vanilla" oder "Eigener Style" (keine Namen). */
 	private static Component choiceName(@Nullable String id, String category) {
 		if (id == null) {
 			return Component.translatable("gui.daristyles.mixer.default");
 		}
 		PackStyle s = StyleRouter.find(category, id);
-		return s == null ? Component.translatable("gui.daristyles.vanilla") : s.displayName();
+		return Component.translatable(s == null ? "gui.daristyles.vanilla" : "gui.daristyles.mixer.custom");
 	}
 
 	private static Identifier toolTexture(String tool, String mat, @Nullable PackStyle style) {
@@ -364,21 +374,34 @@ final class MixerPanel {
 
 		// Kacheln
 		hovered = null;
-		int cy = contentY(), ch = contentH(), tw = tileW(), cols = columns();
+		int cy = contentY(), ch = contentH(), tw = tileW(), th = tileH(), cols = columns();
 		String current = currentChoice();
 		g.enableScissor(gx, cy, gx + gw, cy + ch);
 		for (int i = 0; i < tiles.size(); i++) {
 			Tile t = tiles.get(i);
 			int tx = gx + (i % cols) * (tw + GAP);
-			int ty = cy + (i / cols) * (TILE_H + GAP) - (int) scroll;
-			if (ty + TILE_H < cy || ty > cy + ch) {
+			int ty = cy + (i / cols) * (th + GAP) - (int) scroll;
+			if (ty + th < cy || ty > cy + ch) {
 				continue;
 			}
-			boolean hover = DariUi.inside(mouseX, mouseY, tx, ty, tw, TILE_H) && mouseY >= cy && mouseY < cy + ch;
+			boolean hover = DariUi.inside(mouseX, mouseY, tx, ty, tw, th) && mouseY >= cy && mouseY < cy + ch;
 			if (hover) {
 				hovered = t;
 			}
 			boolean selected = current != null && current.equals(t.id());
+			if (iconMode()) {
+				DariUi.roundRect(g, tx, ty, tw, th, hover ? DariUi.PANEL_HOVER : DariUi.PANEL_LIGHT,
+						selected ? t.accent() : hover ? DariUi.lerpColor(DariUi.BORDER, t.accent(), 0.5F) : 0);
+				if (t.id().equals(STANDARD)) {
+					// "Standard" = wie in der Kategorie: kleines "S" in der Ecke, damit man es erkennt
+					g.text(font, "S", tx + 3, ty + 2, DariUi.TEXT_MUTED, false);
+				}
+				StylesScreen.drawFit(g, t.icon(), tx + 4, ty + 4, tw - 8, th - 8);
+				if (selected) {
+					DariUi.roundRect(g, tx + tw - 8, ty + 3, 5, 5, t.accent(), 0);
+				}
+				continue;
+			}
 			DariUi.roundRect(g, tx, ty, tw, TILE_H, hover || selected ? DariUi.PANEL_HOVER : DariUi.PANEL_LIGHT,
 					selected ? t.accent() : hover ? DariUi.BORDER : 0);
 			DariUi.roundRect(g, tx + 5, ty + 5, 18, 18, DariUi.withAlpha(t.accent(), 0x40), 0);
@@ -512,7 +535,7 @@ final class MixerPanel {
 
 	private int rowsHeight() {
 		int rows = (tiles.size() + columns() - 1) / columns();
-		return rows * (TILE_H + GAP) - GAP;
+		return rows * (tileH() + GAP) - GAP;
 	}
 
 	private int maxScroll() {
