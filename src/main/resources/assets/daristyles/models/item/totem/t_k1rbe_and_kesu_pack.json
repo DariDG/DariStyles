@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/totem/t_k1rbe_and_kesu_pack"
+  }
+}

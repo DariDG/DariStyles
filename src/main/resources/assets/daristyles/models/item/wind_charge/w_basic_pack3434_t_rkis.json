@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/wind_charge/w_basic_pack3434_t_rkis"
+  }
+}

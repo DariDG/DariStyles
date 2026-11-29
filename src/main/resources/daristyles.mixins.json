@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "com.dari.daristyles.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AnchorModelMixin",
+		"EndCrystalModelMixin",
+		"EndCrystalRendererMixin",
+		"GuiTextureMixin",
+		"ItemModelResolverMixin",
+		"SkyRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

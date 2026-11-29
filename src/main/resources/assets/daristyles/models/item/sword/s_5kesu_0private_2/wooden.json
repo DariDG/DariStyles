@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/sword/s_5kesu_0private_2/wooden"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/pickaxe/k_vanillaplus_v2_3d_crystal/stone"
+  }
+}

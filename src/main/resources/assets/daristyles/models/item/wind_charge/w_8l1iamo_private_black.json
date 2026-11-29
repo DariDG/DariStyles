@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/wind_charge/w_8l1iamo_private_black"
+  }
+}

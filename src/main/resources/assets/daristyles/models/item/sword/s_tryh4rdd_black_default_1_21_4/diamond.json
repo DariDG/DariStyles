@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/sword/s_tryh4rdd_black_default_1_21_4/diamond"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/pearl/p_k1rbe_x_vanilla_enhanced"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/axe/x_vanillaplus_v2_3d_crystal/wooden"
+  }
+}

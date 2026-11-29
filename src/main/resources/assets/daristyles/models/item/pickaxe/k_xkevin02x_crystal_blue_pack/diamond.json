@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/pickaxe/k_xkevin02x_crystal_blue_pack/diamond"
+  }
+}

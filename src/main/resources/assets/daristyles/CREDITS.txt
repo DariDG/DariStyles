@@ -1,0 +1,373 @@
+DariStyles – Herkunft der Kristall-Texturen aus Texturepacks
+(Rechte liegen bei den jeweiligen Pack-Erstellern. Vor einer Veröffentlichung Erlaubnis einholen!)
+
+textures/entity/crystal/<datei>  <-  Pack
+lavender.png  <-  1.21.8
+ocean.png  <-  1freddihd23 blue
+shadow.png  <-  8L1iamo Private Black
+magenta.png  <-  kesu mashup
+sky.png  <-  priv pack
+starglass.png  <-  sheik mashup
+mint.png  <-  aaa
+turquoise.png  <-  Basic Pack3434 Türkis
+rose.png  <-  d Pink Pack
+sage.png  <-  freddihd23 bday pack
+silver.png  <-  freddihd23 FreePack 1
+ruby.png  <-  Freddihd23 Overlay Red 1
+petrol.png  <-  Freddihd23 Overlay Türkis
+snow.png  <-  FrozenMod Bundled Packs Nyki0rs white pack
+nightlilac.png  <-  Lila Only Sub
+iceblue.png  <-  Gonas3434 SubOnly
+orange.png  <-  Gonas4K Orange1
+nebula.png  <-  Gonas 2k dc member
+xmasred.png  <-  Kevin x Finecki Private Christmas
+halloween.png  <-  Koray Halloween
+peach.png  <-  Koray Peach
+violet.png  <-  Koray Purple v1 1
+lilacnoise.png  <-  Lila Pack 1.21.11
+lilactiles.png  <-  Lila Pack 1.21.11 1
+butterfly.png  <-  Quelchi Butterfly
+obsidian.png  <-  xKevin02x Black Blue Private
+cherry.png  <-  XmasRedPack
+
+=== Items, Blöcke & GUI ===
+totem/t_1_21_8  <-  1.21.8
+sword/s_1_21_8  <-  1.21.8  (diamond,netherite)
+anchor/a_1_21_8  <-  1.21.8
+pearl/p_1_21_8  <-  1.21.8
+wind_charge/w_1_21_8  <-  1.21.8
+axe/x_1_21_8  <-  1.21.8  (diamond,netherite)
+pickaxe/k_1_21_8  <-  1.21.8  (diamond,netherite)
+cobweb/c_1_21_8  <-  1.21.8
+inventory/i_1_21_8  <-  1.21.8
+hotbar/h_1_21_8  <-  1.21.8
+totem/t_1freddihd23_blue  <-  1freddihd23 blue
+pearl/p_1freddihd23_blue  <-  1freddihd23 blue
+cobweb/c_1freddihd23_blue  <-  1freddihd23 blue
+inventory/i_1freddihd23_blue  <-  1freddihd23 blue
+hotbar/h_1freddihd23_blue  <-  1freddihd23 blue
+totem/t_8l1iamo_private_black  <-  8L1iamo Private Black
+pearl/p_8l1iamo_private_black  <-  8L1iamo Private Black
+wind_charge/w_8l1iamo_private_black  <-  8L1iamo Private Black
+cobweb/c_8l1iamo_private_black  <-  8L1iamo Private Black
+totem/t_5kesu_0private_2  <-  5kesu 0private 2
+sword/s_5kesu_0private_2  <-  5kesu 0private 2  (wooden,stone,iron,golden,netherite)
+anchor/a_5kesu_0private_2  <-  5kesu 0private 2
+pearl/p_5kesu_0private_2  <-  5kesu 0private 2
+axe/x_5kesu_0private_2  <-  5kesu 0private 2  (wooden,stone,iron,golden,netherite)
+pickaxe/k_5kesu_0private_2  <-  5kesu 0private 2  (netherite)
+inventory/i_5kesu_0private_2  <-  5kesu 0private 2
+hotbar/h_5kesu_0private_2  <-  5kesu 0private 2
+pearl/p_dhitboxes_hacks_purple  <-  dHitboxes hacks Purple
+hotbar/h_dhitboxes_hacks_purple  <-  dHitboxes hacks Purple
+sword/s_dragneel_edit  <-  Dragneel Edit  (wooden,stone,iron,golden,diamond,netherite)
+anchor/a_dragneel_edit  <-  Dragneel Edit
+pearl/p_dragneel_edit  <-  Dragneel Edit
+axe/x_dragneel_edit  <-  Dragneel Edit  (wooden,stone,iron,golden,diamond,netherite)
+pickaxe/k_dragneel_edit  <-  Dragneel Edit  (wooden,stone,iron,golden,diamond)
+cobweb/c_dragneel_edit  <-  Dragneel Edit
+anchor/a_kesu_default_2  <-  Kesu Default 2
+pearl/p_kesu_default_2  <-  Kesu Default 2
+cobweb/c_kesu_default_2  <-  Kesu Default 2
+totem/t_kesu_default_mashup_converted  <-  Kesu Default Mashup converted
+pearl/p_kesu_default_mashup_converted  <-  Kesu Default Mashup converted
+cobweb/c_kesu_default_mashup_converted  <-  Kesu Default Mashup converted
+inventory/i_kesu_default_mashup_converted  <-  Kesu Default Mashup converted
+hotbar/h_kesu_default_mashup_converted  <-  Kesu Default Mashup converted
+sword/s_kesu_mashup  <-  kesu mashup  (wooden,stone,iron,golden,diamond)
+pearl/p_kesu_mashup  <-  kesu mashup
+axe/x_kesu_mashup  <-  kesu mashup  (wooden,stone,iron,golden,diamond)
+pickaxe/k_kesu_mashup  <-  kesu mashup  (wooden,stone,iron,golden,diamond)
+hotbar/h_kesu_mashup  <-  kesu mashup
+sword/s_kesu_private_converted  <-  kesu private converted  (diamond,netherite)
+pearl/p_kesu_private_converted  <-  kesu private converted
+axe/x_kesu_private_converted  <-  kesu private converted  (diamond,netherite)
+pickaxe/k_kesu_private_converted  <-  kesu private converted  (diamond,netherite)
+hotbar/h_kesu_private_converted  <-  kesu private converted
+totem/t_purple_totem_overlay  <-  Purple Totem overlay
+anchor/a_k1rbe_x_vanilla_enhanced  <-  K1RBE x Vanilla Enhanced
+pearl/p_k1rbe_x_vanilla_enhanced  <-  K1RBE x Vanilla Enhanced
+totem/t_lyticzz  <-  lyticzz
+sword/s_lyticzz  <-  lyticzz  (wooden,stone,golden,diamond,netherite)
+anchor/a_lyticzz  <-  lyticzz
+pearl/p_lyticzz  <-  lyticzz
+axe/x_lyticzz  <-  lyticzz  (netherite)
+pickaxe/k_lyticzz  <-  lyticzz  (netherite)
+cobweb/c_lyticzz  <-  lyticzz
+inventory/i_lyticzz  <-  lyticzz
+hotbar/h_lyticzz  <-  lyticzz
+totem/t_priv_pack  <-  priv pack
+sword/s_priv_pack  <-  priv pack  (wooden,stone,iron,golden,diamond,netherite)
+anchor/a_priv_pack  <-  priv pack
+inventory/i_priv_pack  <-  priv pack
+hotbar/h_priv_pack  <-  priv pack
+sword/s_sheik_mashup  <-  sheik mashup  (wooden,stone,iron,golden,diamond,netherite)
+inventory/i_sheik_mashup  <-  sheik mashup
+hotbar/h_sheik_mashup  <-  sheik mashup
+totem/t_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4
+sword/s_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4  (wooden,stone,iron,golden,diamond,netherite)
+pearl/p_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4
+axe/x_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4  (wooden,stone,golden,diamond)
+pickaxe/k_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4  (wooden,stone,iron,golden,diamond)
+inventory/i_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4
+hotbar/h_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4
+sword/s_tryh4rdd_black_default_1_21_4  <-  TryH4rdd Black Default 1.21.4  (diamond)
+axe/x_tryh4rdd_black_default_1_21_4  <-  TryH4rdd Black Default 1.21.4  (diamond)
+pickaxe/k_tryh4rdd_black_default_1_21_4  <-  TryH4rdd Black Default 1.21.4  (diamond)
+cobweb/c_tryh4rdd_black_default_1_21_4  <-  TryH4rdd Black Default 1.21.4
+inventory/i_tryh4rdd_black_default_1_21_4  <-  TryH4rdd Black Default 1.21.4
+hotbar/h_tryh4rdd_black_default_1_21_4  <-  TryH4rdd Black Default 1.21.4
+sword/s_vanillaplus_v2_3d_crystal  <-  VanillaPlus V2 3D Crystal  (wooden,stone,iron,golden,diamond,netherite)
+pearl/p_vanillaplus_v2_3d_crystal  <-  VanillaPlus V2 3D Crystal
+axe/x_vanillaplus_v2_3d_crystal  <-  VanillaPlus V2 3D Crystal  (wooden,stone,iron,golden,diamond,netherite)
+pickaxe/k_vanillaplus_v2_3d_crystal  <-  VanillaPlus V2 3D Crystal  (wooden,stone,iron,golden,diamond,netherite)
+inventory/i_vanillaplus_v2_3d_crystal  <-  VanillaPlus V2 3D Crystal
+hotbar/h_vanillaplus_v2_3d_crystal  <-  VanillaPlus V2 3D Crystal
+totem/t_aaa  <-  aaa
+anchor/a_aaa  <-  aaa
+pearl/p_aaa  <-  aaa
+wind_charge/w_aaa  <-  aaa
+axe/x_aaa  <-  aaa  (netherite)
+cobweb/c_aaa  <-  aaa
+hotbar/h_aaa  <-  aaa
+totem/t_basic_pack3434_t_rkis  <-  Basic Pack3434 Türkis
+sword/s_basic_pack3434_t_rkis  <-  Basic Pack3434 Türkis  (netherite)
+pearl/p_basic_pack3434_t_rkis  <-  Basic Pack3434 Türkis
+wind_charge/w_basic_pack3434_t_rkis  <-  Basic Pack3434 Türkis
+cobweb/c_basic_pack3434_t_rkis  <-  Basic Pack3434 Türkis
+totem/t_bxyzoom_5private  <-  bxyzoom 5Private
+sword/s_bxyzoom_5private  <-  bxyzoom 5Private  (wooden,stone,iron,golden,diamond,netherite)
+anchor/a_bxyzoom_5private  <-  bxyzoom 5Private
+pearl/p_bxyzoom_5private  <-  bxyzoom 5Private
+axe/x_bxyzoom_5private  <-  bxyzoom 5Private  (diamond)
+pickaxe/k_bxyzoom_5private  <-  bxyzoom 5Private  (diamond)
+inventory/i_bxyzoom_5private  <-  bxyzoom 5Private
+hotbar/h_bxyzoom_5private  <-  bxyzoom 5Private
+sword/s_bxyzoom_5private_zip_purple_default_  <-  bxyzoom 5Private.zip Purple default edit  (diamond)
+axe/x_bxyzoom_5private_zip_purple_default_  <-  bxyzoom 5Private.zip Purple default edit  (diamond)
+pickaxe/k_bxyzoom_5private_zip_purple_default_  <-  bxyzoom 5Private.zip Purple default edit  (diamond)
+hotbar/h_bxyzoom_5private_zip_purple_default_  <-  bxyzoom 5Private.zip Purple default edit
+totem/t_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4
+sword/s_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4  (wooden,stone,iron,golden,diamond,netherite)
+anchor/a_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4
+pearl/p_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4
+axe/x_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4  (wooden,stone,iron,golden,diamond,netherite)
+pickaxe/k_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4  (wooden,stone,iron,golden,diamond,netherite)
+cobweb/c_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4
+inventory/i_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4
+hotbar/h_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4
+totem/t_d_pink_pack  <-  d Pink Pack
+anchor/a_d_pink_pack  <-  d Pink Pack
+totem/t_default_seethrough  <-  Default Seethrough
+sword/s_default_seethrough  <-  Default Seethrough  (netherite)
+wind_charge/w_default_seethrough  <-  Default Seethrough
+axe/x_default_seethrough  <-  Default Seethrough  (netherite)
+pickaxe/k_default_seethrough  <-  Default Seethrough  (netherite)
+totem/t_dhitboxes_hacks_n_vaunta_pink  <-  dhitboxes hacks n vaunta pink
+anchor/a_dhitboxes_hacks_n_vaunta_pink  <-  dhitboxes hacks n vaunta pink
+pearl/p_dhitboxes_hacks_n_vaunta_pink  <-  dhitboxes hacks n vaunta pink
+axe/x_dhitboxes_hacks_n_vaunta_pink  <-  dhitboxes hacks n vaunta pink  (netherite)
+hotbar/h_dhitboxes_hacks_n_vaunta_pink  <-  dhitboxes hacks n vaunta pink
+anchor/a_dk1rbe_x_gpzr_vanilla_enhanced_purpl  <-  dK1RBE x Gpzr Vanilla Enhanced Purple
+totem/t_finecki_pink  <-  finecki pink
+pearl/p_finecki_pink  <-  finecki pink
+wind_charge/w_finecki_pink  <-  finecki pink
+cobweb/c_finecki_pink  <-  finecki pink
+sword/s_fisher_uhc_kind_of_pack  <-  fisher uhc kind of pack  (wooden,stone,iron,golden,diamond,netherite)
+axe/x_fisher_uhc_kind_of_pack  <-  fisher uhc kind of pack  (diamond)
+pickaxe/k_fisher_uhc_kind_of_pack  <-  fisher uhc kind of pack  (diamond)
+inventory/i_fisher_uhc_kind_of_pack  <-  fisher uhc kind of pack
+hotbar/h_fisher_uhc_kind_of_pack  <-  fisher uhc kind of pack
+sword/s_freddi_4k_pack  <-  Freddi 4k Pack  (wooden,stone,iron,golden,diamond,netherite)
+pearl/p_freddi_4k_pack  <-  Freddi 4k Pack
+axe/x_freddi_4k_pack  <-  Freddi 4k Pack  (wooden,stone,iron,golden,diamond,netherite)
+pickaxe/k_freddi_4k_pack  <-  Freddi 4k Pack  (wooden,stone,iron,golden,diamond,netherite)
+totem/t_freddihd23_bday_pack  <-  freddihd23 bday pack
+pearl/p_freddihd23_bday_pack  <-  freddihd23 bday pack
+cobweb/c_freddihd23_bday_pack  <-  freddihd23 bday pack
+anchor/a_freddihd23_bday_pack_cpvp_edit  <-  freddihd23 bday pack CPVP EDIT
+totem/t_freddihd23_freepack_1  <-  freddihd23 FreePack 1
+anchor/a_freddihd23_freepack_1  <-  freddihd23 FreePack 1
+pearl/p_freddihd23_freepack_1  <-  freddihd23 FreePack 1
+cobweb/c_freddihd23_freepack_1  <-  freddihd23 FreePack 1
+totem/t_freddihd23_overlay_lila_2  <-  Freddihd23 Overlay Lila 2
+sword/s_freddihd23_overlay_lila_2  <-  Freddihd23 Overlay Lila 2  (wooden)
+pearl/p_freddihd23_overlay_lila_2  <-  Freddihd23 Overlay Lila 2
+wind_charge/w_freddihd23_overlay_lila_2  <-  Freddihd23 Overlay Lila 2
+cobweb/c_freddihd23_overlay_lila_2  <-  Freddihd23 Overlay Lila 2
+totem/t_freddihd23_overlay_red_1  <-  Freddihd23 Overlay Red 1
+pearl/p_freddihd23_overlay_red_1  <-  Freddihd23 Overlay Red 1
+cobweb/c_freddihd23_overlay_red_1  <-  Freddihd23 Overlay Red 1
+totem/t_freddihd23_overlay_t_rkis  <-  Freddihd23 Overlay Türkis
+pearl/p_freddihd23_overlay_t_rkis  <-  Freddihd23 Overlay Türkis
+wind_charge/w_freddihd23_overlay_t_rkis  <-  Freddihd23 Overlay Türkis
+cobweb/c_freddihd23_overlay_t_rkis  <-  Freddihd23 Overlay Türkis
+sword/s_frogfarmer_clean  <-  FrogFarmer clean  (diamond)
+axe/x_frogfarmer_clean  <-  FrogFarmer clean  (diamond)
+pickaxe/k_frogfarmer_clean  <-  FrogFarmer clean  (diamond)
+inventory/i_frogfarmer_clean  <-  FrogFarmer clean
+hotbar/h_frogfarmer_clean  <-  FrogFarmer clean
+totem/t_kesu_main  <-  Kesu Main
+sword/s_kesu_main  <-  Kesu Main  (diamond)
+anchor/a_kesu_main  <-  Kesu Main
+axe/x_kesu_main  <-  Kesu Main  (diamond)
+pickaxe/k_kesu_main  <-  Kesu Main  (diamond)
+totem/t_nyki0rs_white_pack  <-  Nyki0rs white pack
+pearl/p_nyki0rs_white_pack  <-  Nyki0rs white pack
+sword/s_one_last_kiss_v3  <-  One Last Kiss V3  (diamond)
+axe/x_one_last_kiss_v3  <-  One Last Kiss V3  (diamond)
+pickaxe/k_one_last_kiss_v3  <-  One Last Kiss V3  (diamond)
+inventory/i_one_last_kiss_v3  <-  One Last Kiss V3
+hotbar/h_one_last_kiss_v3  <-  One Last Kiss V3
+totem/t_testlila  <-  Testlila
+pearl/p_testlila  <-  Testlila
+inventory/i_testlila  <-  Testlila
+hotbar/h_testlila  <-  Testlila
+pearl/p_gonas3434_subonly  <-  Gonas3434 SubOnly
+wind_charge/w_gonas3434_subonly  <-  Gonas3434 SubOnly
+totem/t_gonas4k_orange1  <-  Gonas4K Orange1
+pearl/p_gonas4k_orange1  <-  Gonas4K Orange1
+cobweb/c_gonas4k_orange1  <-  Gonas4K Orange1
+hotbar/h_gonas4k_orange1  <-  Gonas4K Orange1
+totem/t_gonas_2k_dc_member  <-  Gonas 2k dc member
+pearl/p_gonas_2k_dc_member  <-  Gonas 2k dc member
+wind_charge/w_gonas_2k_dc_member  <-  Gonas 2k dc member
+cobweb/c_gonas_2k_dc_member  <-  Gonas 2k dc member
+pearl/p_gonas_pink  <-  Gonas pink
+cobweb/c_gonas_pink  <-  Gonas pink
+hotbar/h_gonas_pink  <-  Gonas pink
+totem/t_grau_pack3434_subonly  <-  Grau Pack3434 Subonly
+sword/s_grau_pack3434_subonly  <-  Grau Pack3434 Subonly  (netherite)
+pearl/p_grau_pack3434_subonly  <-  Grau Pack3434 Subonly
+wind_charge/w_grau_pack3434_subonly  <-  Grau Pack3434 Subonly
+cobweb/c_grau_pack3434_subonly  <-  Grau Pack3434 Subonly
+totem/t_k1rbe_and_kesu_pack  <-  k1rbe and kesu pack
+totem/t_kevin_x_finecki_private_christmas  <-  Kevin x Finecki Private Christmas
+wind_charge/w_kevin_x_finecki_private_christmas  <-  Kevin x Finecki Private Christmas
+cobweb/c_kevin_x_finecki_private_christmas  <-  Kevin x Finecki Private Christmas
+inventory/i_kevin_x_finecki_private_christmas  <-  Kevin x Finecki Private Christmas
+totem/t_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer
+sword/s_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer  (diamond)
+pearl/p_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer
+wind_charge/w_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer
+axe/x_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer  (diamond)
+pickaxe/k_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer  (diamond)
+cobweb/c_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer
+inventory/i_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer
+hotbar/h_koray_1_5k_purple_x_lethifer  <-  Koray 1.5k Purple x Lethifer
+totem/t_koray_baby_blau  <-  Koray baby blau
+sword/s_koray_baby_blau  <-  Koray baby blau  (netherite)
+anchor/a_koray_baby_blau  <-  Koray baby blau
+pearl/p_koray_baby_blau  <-  Koray baby blau
+wind_charge/w_koray_baby_blau  <-  Koray baby blau
+axe/x_koray_baby_blau  <-  Koray baby blau  (diamond,netherite)
+pickaxe/k_koray_baby_blau  <-  Koray baby blau  (diamond,netherite)
+cobweb/c_koray_baby_blau  <-  Koray baby blau
+inventory/i_koray_baby_blau  <-  Koray baby blau
+totem/t_koray_blue_2  <-  Koray Blue 2
+anchor/a_koray_blue_2  <-  Koray Blue 2
+pearl/p_koray_blue_2  <-  Koray Blue 2
+wind_charge/w_koray_blue_2  <-  Koray Blue 2
+cobweb/c_koray_blue_2  <-  Koray Blue 2
+totem/t_koray_grau  <-  koray grau
+sword/s_koray_grau  <-  koray grau  (netherite)
+anchor/a_koray_grau  <-  koray grau
+pearl/p_koray_grau  <-  koray grau
+wind_charge/w_koray_grau  <-  koray grau
+axe/x_koray_grau  <-  koray grau  (diamond,netherite)
+pickaxe/k_koray_grau  <-  koray grau  (diamond,netherite)
+cobweb/c_koray_grau  <-  koray grau
+totem/t_koray_halloween  <-  Koray Halloween
+anchor/a_koray_halloween  <-  Koray Halloween
+pearl/p_koray_halloween  <-  Koray Halloween
+axe/x_koray_halloween  <-  Koray Halloween  (diamond)
+pickaxe/k_koray_halloween  <-  Koray Halloween  (diamond)
+cobweb/c_koray_halloween  <-  Koray Halloween
+inventory/i_koray_halloween  <-  Koray Halloween
+totem/t_koray_peach  <-  Koray Peach
+pearl/p_koray_peach  <-  Koray Peach
+hotbar/h_koray_peach  <-  Koray Peach
+totem/t_koray_purple_1  <-  Koray purple 1
+pearl/p_koray_purple_1  <-  Koray purple 1
+cobweb/c_koray_purple_1  <-  Koray purple 1
+hotbar/h_koray_purple_1  <-  Koray purple 1
+totem/t_koray_purple_v1_1  <-  Koray Purple v1 1
+anchor/a_koray_purple_v1_1  <-  Koray Purple v1 1
+pearl/p_koray_purple_v1_1  <-  Koray Purple v1 1
+hotbar/h_koray_purple_v1_1  <-  Koray Purple v1 1
+totem/t_koray_weihnachts_pack  <-  Koray Weihnachts Pack
+anchor/a_koray_weihnachts_pack  <-  Koray Weihnachts Pack
+pearl/p_koray_weihnachts_pack  <-  Koray Weihnachts Pack
+cobweb/c_koray_weihnachts_pack  <-  Koray Weihnachts Pack
+inventory/i_koray_weihnachts_pack  <-  Koray Weihnachts Pack
+pearl/p_lila_pack_1_21_11  <-  Lila Pack 1.21.11
+cobweb/c_lila_pack_1_21_11  <-  Lila Pack 1.21.11
+pearl/p_lila_pack_1_21_11_1  <-  Lila Pack 1.21.11 1
+pearl/p_lila_pack_1_21_11_2  <-  Lila Pack 1.21.11 2
+totem/t_lila_pack_1_21_11_4  <-  Lila Pack 1.21.11 4
+pearl/p_lila_pack_1_21_11_4  <-  Lila Pack 1.21.11 4
+totem/t_lila_pack_1_21_11_5  <-  Lila Pack 1.21.11 5
+totem/t_lila_sub_pack  <-  Lila sub pack
+pearl/p_lila_sub_pack  <-  Lila sub pack
+cobweb/c_lila_sub_pack  <-  Lila sub pack
+anchor/a_manos_purple_mashup_1  <-  manos purple mashup 1
+totem/t_nyki0r_pink_pack  <-  Nyki0r Pink Pack
+sword/s_nyki0r_pink_pack  <-  Nyki0r Pink Pack  (wooden,stone,iron,golden,diamond,netherite)
+anchor/a_nyki0r_pink_pack  <-  Nyki0r Pink Pack
+pearl/p_nyki0r_pink_pack  <-  Nyki0r Pink Pack
+cobweb/c_nyki0r_pink_pack  <-  Nyki0r Pink Pack
+sword/s_org4nic_private  <-  org4nic private  (wooden,stone,iron,golden)
+pearl/p_org4nic_private  <-  org4nic private
+pearl/p_purple_night_1_21_11  <-  Purple Night 1.21.11
+cobweb/c_purple_night_1_21_11  <-  Purple Night 1.21.11
+anchor/a_qblast_essence_purple  <-  qblast essence purple
+sword/s_quelchi_butterfly  <-  Quelchi Butterfly  (wooden,stone,iron,golden,diamond,netherite)
+anchor/a_quelchi_butterfly  <-  Quelchi Butterfly
+pearl/p_quelchi_butterfly  <-  Quelchi Butterfly
+axe/x_quelchi_butterfly  <-  Quelchi Butterfly  (wooden,stone,iron,golden,diamond,netherite)
+cobweb/c_quelchi_butterfly  <-  Quelchi Butterfly
+inventory/i_quelchi_butterfly  <-  Quelchi Butterfly
+inventory/i_unique_dark_lite_1_20_2_26_x  <-  Unique Dark - Lite - 1.20.2-26.x
+hotbar/h_unique_dark_lite_1_20_2_26_x  <-  Unique Dark - Lite - 1.20.2-26.x
+totem/t_vaunta  <-  Vaunta
+totem/t_warden_colors  <-  Warden Colors
+anchor/a_warden_colors  <-  Warden Colors
+pearl/p_warden_colors  <-  Warden Colors
+cobweb/c_warden_colors  <-  Warden Colors
+totem/t_xkevin02x_black_blue_private  <-  xKevin02x Black Blue Private
+sword/s_xkevin02x_black_blue_private  <-  xKevin02x Black Blue Private  (diamond,netherite)
+anchor/a_xkevin02x_black_blue_private  <-  xKevin02x Black Blue Private
+pearl/p_xkevin02x_black_blue_private  <-  xKevin02x Black Blue Private
+axe/x_xkevin02x_black_blue_private  <-  xKevin02x Black Blue Private  (diamond,netherite)
+pickaxe/k_xkevin02x_black_blue_private  <-  xKevin02x Black Blue Private  (diamond,netherite)
+cobweb/c_xkevin02x_black_blue_private  <-  xKevin02x Black Blue Private
+totem/t_xkevin02x_crystal_blue_pack  <-  xKevin02x Crystal Blue Pack
+sword/s_xkevin02x_crystal_blue_pack  <-  xKevin02x Crystal Blue Pack  (diamond)
+pearl/p_xkevin02x_crystal_blue_pack  <-  xKevin02x Crystal Blue Pack
+axe/x_xkevin02x_crystal_blue_pack  <-  xKevin02x Crystal Blue Pack  (diamond)
+pickaxe/k_xkevin02x_crystal_blue_pack  <-  xKevin02x Crystal Blue Pack  (diamond)
+cobweb/c_xkevin02x_crystal_blue_pack  <-  xKevin02x Crystal Blue Pack
+inventory/i_xkevin02x_crystal_blue_pack  <-  xKevin02x Crystal Blue Pack
+anchor/a_xmasredpack  <-  XmasRedPack
+wind_charge/w_xmasredpack  <-  XmasRedPack
+cobweb/c_xmasredpack  <-  XmasRedPack
+inventory/i_xmasredpack  <-  XmasRedPack
+hotbar/h_xmasredpack  <-  XmasRedPack
+
+=== Himmel ===
+sky/k_0cole_ninjago_bsky  <-  0Cole Ninjago bSky
+sky/k_1_21_8  <-  1.21.8
+sky/k_8l1iamo_private_black  <-  8L1iamo Private Black
+sky/k_5kesu_0private_2  <-  5kesu 0private 2
+sky/k_dhitboxes_hacks_purple  <-  dHitboxes hacks Purple
+sky/k_kesu_mashup  <-  kesu mashup
+sky/k_kesu_private_converted  <-  kesu private converted
+sky/k_priv_pack  <-  priv pack
+sky/k_swight_pack_v2_1_21_4  <-  Swight Pack V2 1.21.4
+sky/k_bxyzoom_5private  <-  bxyzoom 5Private
+sky/k_cotton_candy_1_21_4  <-  Cotton Candy 1.21.4
+sky/k_dhitboxes_hacks_n_vaunta_pink  <-  dhitboxes hacks n vaunta pink
+sky/k_evantiisky_private_1  <-  EvantiiSky private 1
+sky/k_kesu_main  <-  Kesu Main
+sky/k_testlila  <-  Testlila
+sky/k_t4mpz_prv  <-  T4mpz.prv

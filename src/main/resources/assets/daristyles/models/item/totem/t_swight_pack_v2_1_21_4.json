@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/totem/t_swight_pack_v2_1_21_4"
+  }
+}

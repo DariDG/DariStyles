@@ -1,0 +1,130 @@
+package com.dari.daristyles.config;
+
+import com.dari.daristyles.DariStylesClient;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Einstellungen von DariStyles.
+ *
+ * Wird als JSON unter {@code .minecraft/config/daristyles.json} gespeichert.
+ * Rein lokal: diese Klasse (und die ganze Mod) baut keine Netzwerkverbindung auf.
+ */
+public final class DariConfig {
+
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("daristyles.json");
+
+	private static DariConfig instance = new DariConfig();
+
+	// ---------- gespeicherte Werte (Feldnamen = JSON-Schlüssel) ----------
+
+	/** ID des gewählten Kristall-Styles, siehe {@link com.dari.daristyles.style.CrystalStyles}. */
+	public String crystalStyle = "vanilla";
+
+	/** Größe des End-Kristalls in Prozent (50 – 150). */
+	public int crystalScale = 100;
+
+	/** Drehgeschwindigkeit des Kristalls in Prozent (0 = steht still, 300 = dreifach). */
+	public int crystalSpin = 100;
+
+	/** Ob der Kristall auf und ab hüpft (Vanilla: ja). */
+	public boolean crystalBounce = true;
+
+	/** Beim Start auf GitHub nach Updates suchen (nur lesen; Installation nur per Knopf). */
+	public boolean updateCheck = true;
+
+	/** Gewählter Himmel (ID aus skies.json), "vanilla" = aus. */
+	public String skyStyle = "vanilla";
+
+	/** Gewählte Pack-Styles je Kategorie ("totem" → ID aus PackStyles). Fehlt ein Eintrag = Vanilla. */
+	public Map<String, String> styles = new HashMap<>();
+
+	/** Alte Einzelfelder aus Version 0.1 – werden beim Laden in {@link #styles} übernommen. */
+	public String totemStyle, swordStyle, anchorStyle;
+
+	// ---------------------------------------------------------------------
+
+	private DariConfig() {
+	}
+
+	public static DariConfig get() {
+		return instance;
+	}
+
+	/** Lädt die Datei. Fehlt sie oder ist sie kaputt, werden Standardwerte genutzt. */
+	public static void load() {
+		if (Files.exists(FILE)) {
+			try (Reader reader = Files.newBufferedReader(FILE, StandardCharsets.UTF_8)) {
+				DariConfig loaded = GSON.fromJson(reader, DariConfig.class);
+				if (loaded != null) {
+					instance = loaded;
+				}
+			} catch (IOException | JsonParseException e) {
+				DariStylesClient.LOGGER.warn("Konnte {} nicht lesen, nutze Standardwerte", FILE, e);
+			}
+		}
+		instance.clamp();
+		save();
+	}
+
+	/** Speichert atomar (erst in eine Temp-Datei, dann umbenennen), damit nie eine halbe Datei entsteht. */
+	public static void save() {
+		try {
+			Files.createDirectories(FILE.getParent());
+			Path tmp = FILE.resolveSibling(FILE.getFileName() + ".tmp");
+			try (Writer writer = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
+				GSON.toJson(instance, writer);
+			}
+			Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+		} catch (IOException e) {
+			DariStylesClient.LOGGER.warn("Konnte {} nicht speichern", FILE, e);
+		}
+	}
+
+	/** Gewählter Style einer Pack-Kategorie, "vanilla" wenn keiner. */
+	public String style(String category) {
+		return styles.getOrDefault(category, "vanilla");
+	}
+
+	public void setStyle(String category, String id) {
+		if (id == null || id.equals("vanilla")) {
+			styles.remove(category);
+		} else {
+			styles.put(category, id);
+		}
+	}
+
+	private void migrate(String category, String old) {
+		if (old != null && !old.equals("vanilla") && !styles.containsKey(category)) {
+			styles.put(category, old);
+		}
+	}
+
+	/** Hält alle Werte in gültigen Grenzen (z. B. falls jemand die JSON von Hand bearbeitet). */
+	private void clamp() {
+		if (crystalStyle == null || crystalStyle.isBlank()) {
+			crystalStyle = "vanilla";
+		}
+		if (skyStyle == null) skyStyle = "vanilla";
+		if (styles == null) styles = new HashMap<>();
+		migrate("totem", totemStyle);
+		migrate("sword", swordStyle);
+		migrate("anchor", anchorStyle);
+		totemStyle = swordStyle = anchorStyle = null; // null-Felder schreibt Gson nicht mehr
+		crystalScale = Math.clamp(crystalScale, 50, 150);
+		crystalSpin = Math.clamp(crystalSpin, 0, 300);
+	}
+}

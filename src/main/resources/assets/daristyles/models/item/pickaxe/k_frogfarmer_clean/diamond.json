@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/pickaxe/k_frogfarmer_clean/diamond"
+  }
+}

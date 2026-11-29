@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "daristyles:block/cobweb/c_freddihd23_bday_pack",
+    "particle": "daristyles:block/cobweb/c_freddihd23_bday_pack"
+  }
+}

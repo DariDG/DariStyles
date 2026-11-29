@@ -1,0 +1,58 @@
+plugins {
+	// Loom-Variante für Versionen mit verschleiertem Code (bis 1.21.11).
+	// Ab 26.x wird später "net.fabricmc.fabric-loom" (ohne Remap) genutzt.
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	// Loom fügt Mojang- und Fabric-Repositories automatisch hinzu.
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	// Offizielle Mojang-Namen: dieselben Namen wie ab 26.x -> leichteres Multi-Version-Setup.
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def props = [
+			version      : project.version,
+			minecraft_dep: project.minecraft_dep,
+			java_version : "21",
+			github_repo  : project.github_repo
+	]
+	inputs.properties props
+
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}

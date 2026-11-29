@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/respawn_anchor_bottom",
+    "side": "daristyles:block/anchor/a_nyki0r_pink_pack/side3",
+    "top": "daristyles:block/anchor/a_nyki0r_pink_pack/top"
+  }
+}

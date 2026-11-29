@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/axe/x_dhitboxes_hacks_n_vaunta_pink/netherite"
+  }
+}

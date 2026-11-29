@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/wind_charge/w_gonas_2k_dc_member"
+  }
+}

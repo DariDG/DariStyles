@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "daristyles:item/sword/s_basic_pack3434_t_rkis/netherite"
+  }
+}

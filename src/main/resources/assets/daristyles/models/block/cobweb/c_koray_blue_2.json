@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "daristyles:block/cobweb/c_koray_blue_2",
+    "particle": "daristyles:block/cobweb/c_koray_blue_2"
+  }
+}

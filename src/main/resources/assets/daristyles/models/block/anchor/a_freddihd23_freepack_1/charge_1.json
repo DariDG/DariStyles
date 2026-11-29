@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "daristyles:block/anchor/a_freddihd23_freepack_1/bottom",
+    "side": "daristyles:block/anchor/a_freddihd23_freepack_1/side1",
+    "top": "daristyles:block/anchor/a_freddihd23_freepack_1/top"
+  }
+}

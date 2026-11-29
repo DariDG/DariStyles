@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/totem/t_kevin_x_finecki_private_christmas"
+  }
+}

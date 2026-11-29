@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "daristyles:block/cobweb/c_basic_pack3434_t_rkis",
+    "particle": "daristyles:block/cobweb/c_basic_pack3434_t_rkis"
+  }
+}

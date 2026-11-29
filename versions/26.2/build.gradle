@@ -1,0 +1,75 @@
+// Build für Minecraft 26.2.
+// Nutzt den gemeinsamen Code aus ../../src. Klassen, die sich für 26.2 unterscheiden,
+// liegen in versions/26.2/src/... und ersetzen dort die gleichnamige Datei aus ../../src.
+//
+// Bauen (im Projektordner):  .\gradlew -p versions/26.2 build
+// Ergebnis:                  versions/26.2/build/libs/daristyles-<version>+26.2.jar
+
+plugins {
+	// Ab 26.x ist Minecraft nicht mehr verschleiert → Loom ohne Remapping, keine Mappings nötig.
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def common = file("../../src/main")
+
+// Version und GitHub-Repo kommen aus der Haupt-gradle.properties – nur dort ändern.
+def rootProps = new Properties()
+file("../../gradle.properties").withInputStream { rootProps.load(it) }
+def overrides = file("src/main")
+
+version = "${rootProps.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// Gemeinsame Java-Dateien kopieren, dann versions-spezifische drüberlegen.
+def mergedJava = layout.buildDirectory.dir("mergedJava")
+tasks.register("mergeJava", Sync) {
+	from(new File(common, "java"))
+	from(new File(overrides, "java"))
+	duplicatesStrategy = DuplicatesStrategy.INCLUDE // spätere Quelle (overrides) gewinnt
+	into(mergedJava)
+}
+
+sourceSets {
+	main {
+		java.srcDirs = [mergedJava]
+		resources.srcDirs = [new File(common, "resources")]
+	}
+}
+
+tasks.named("compileJava") { dependsOn("mergeJava") }
+tasks.matching { it.name == "sourcesJar" }.configureEach { dependsOn("mergeJava") }
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def props = [
+			version      : project.version,
+			minecraft_dep: project.minecraft_dep,
+			java_version : "25",
+			github_repo  : rootProps.github_repo
+	]
+	inputs.properties props
+
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:item/totem/t_xkevin02x_crystal_blue_pack"
+  }
+}

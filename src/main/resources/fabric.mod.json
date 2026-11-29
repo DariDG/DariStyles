@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "daristyles",
+	"version": "${version}",
+	"name": "DariStyles",
+	"description": "PvP-Styles für Kristalle & mehr – in einem Menü mit 3D-Vorschau. Komplett offline.",
+	"authors": [
+		"Dari"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/daristyles/icon.png",
+	"environment": "client",
+	"custom": {
+		"daristyles": {
+			"repo": "${github_repo}"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"com.dari.daristyles.DariStylesClient"
+		]
+	},
+	"mixins": [
+		"daristyles.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_dep}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	}
+}

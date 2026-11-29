@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "daristyles:block/anchor/a_koray_weihnachts_pack/bottom",
+    "side": "daristyles:block/anchor/a_koray_weihnachts_pack/side2",
+    "top": "daristyles:block/anchor/a_koray_weihnachts_pack/top"
+  }
+}

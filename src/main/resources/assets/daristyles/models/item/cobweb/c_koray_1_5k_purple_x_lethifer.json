@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "daristyles:block/cobweb/c_koray_1_5k_purple_x_lethifer"
+  }
+}
